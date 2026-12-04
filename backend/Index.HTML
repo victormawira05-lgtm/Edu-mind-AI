@@ -1,4 +1,4 @@
-html<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -38,9 +38,7 @@ html<!DOCTYPE html>
 <div id="mobileMenu" class="hidden lg:hidden px-4 pb-4 flex flex-col gap-2">
 <a href="#" onclick="showPage('dashboard')">Dashboard</a><a href="#" onclick="showPage('recommendations')">AI Recommendations</a><a href="#" onclick="showPage('tutors')">Subject Tutors</a><a href="#" onclick="showPage('calendar')">Study Calendar</a><a href="#" onclick="showPage('courses')">My Courses</a><a href="#" onclick="showPage('papers')">📚 Past Papers & Bots</a><a href="#" onclick="showPage('admin')">👑 Admin</a><a href="#" onclick="logout()">Logout</a>
 </div></header>
-
 <main class="max-w-[1280px] mx-auto px-4 py-5">
-<!-- LOGIN -->
 <div id="page-login" class="page">
 <div class="w-full max-w-[920px] mx-auto bg-white rounded-[24px] shadow-xl overflow-hidden grid md:grid-cols-2">
 <div class="bg-blue-600 p-8 text-white hidden md:flex flex-col justify-between">
@@ -58,8 +56,6 @@ html<!DOCTYPE html>
 <button onclick="submitForm()" id="submitBtn" class="w-full bg-blue-600 text-white py-3.5 rounded-full font-bold">Login →</button>
 <div class="grid grid-cols-2 gap-3"><button onclick="socialLogin('Google')" class="border rounded-full py-3 font-semibold text-sm">G &nbsp;Google</button><button onclick="socialLogin('Apple')" class="border rounded-full py-3 font-semibold text-sm">🍎 &nbsp;Apple</button></div>
 </div></div></div></div>
-
-<!-- DASHBOARD -->
 <div id="page-dashboard" class="page active space-y-5">
 <section class="bg-[#2563eb] rounded-[18px] p-5 sm:p-7 text-white relative overflow-hidden">
 <h1 class="text-[28px] sm:text-[32px] font-bold">Good evening, <span id="userName">Troy</span>! 🌟</h1>
@@ -89,8 +85,6 @@ html<!DOCTYPE html>
 </section></div>
 <section><h2 class="font-bold text-[19px] mb-3">Explore Subjects</h2><div class="grid grid-cols-2 md:grid-cols-4 gap-3" id="subjects"></div></section>
 </div>
-
-<!-- RECOMMENDATIONS -->
 <div id="page-recommendations" class="page space-y-5">
 <section class="bg-gradient-to-r from-blue-600 to-purple-600 rounded-[18px] p-6 text-white flex flex-col md:flex-row justify-between gap-4">
 <div><h1 class="text-[28px] font-bold">🧠 Your AI Study Plan</h1><p class="text-blue-100">Based on progress, weak topics & exam date.</p></div>
@@ -102,22 +96,16 @@ html<!DOCTYPE html>
 <div class="space-y-4"><div class="bg-white rounded-2xl border p-5"><h3 class="font-bold">📈 Predicted Score</h3><div class="text-center my-3"><span class="text-[48px] font-extrabold text-blue-600">78%</span></div><div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-blue-600" style="width:78%"></div></div></div>
 <div class="bg-[#fffbeb] border rounded-2xl p-5"><h3 class="font-bold">💡 AI Insight</h3><p class="text-sm text-slate-600 mt-1" id="insight">Strong in Algebra (75%) but weak in Filtering (40%). Spend 20 mins on Median vs Gaussian today.</p></div></div>
 </div></div>
-
-<!-- TUTORS -->
 <div id="page-tutors" class="page space-y-5">
 <section class="bg-gradient-to-r from-blue-600 to-purple-600 rounded-[18px] p-6 text-white"><h1 class="text-[28px] font-bold">👩‍🏫 Subject Tutors</h1><p class="text-blue-100">Chat with AI tutors or book a live human tutor.</p></section>
 <input id="searchTutor" oninput="renderTutors()" placeholder="🔍 Search tutor..." class="w-full border rounded-full px-5 py-3 bg-white outline-none">
 <div id="tutorGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div></div>
-
-<!-- CALENDAR -->
 <div id="page-calendar" class="page space-y-5">
 <section class="bg-blue-600 rounded-[18px] p-6 text-white flex flex-col md:flex-row justify-between gap-4"><div><h1 class="text-[28px] font-bold">🗓 Study Calendar</h1><p class="text-blue-100">Plan your week. Saved to Supabase.</p></div><div class="flex gap-2"><button onclick="addTask()" class="bg-white text-blue-700 font-bold px-5 py-2.5 rounded-full">+ Add Task</button><button onclick="autoSchedule()" class="bg-white/20 border border-white/30 font-bold px-5 py-2.5 rounded-full">✨ AI Auto-Schedule</button></div></section>
 <div class="grid lg:grid-cols-[1fr_320px] gap-5 items-start">
 <div class="bg-white rounded-2xl border p-4"><h2 class="font-bold text-[18px] mb-3">This Week • Nov 23 - 29, 2026</h2><div class="grid grid-cols-7 gap-1 text-center text-xs font-semibold text-slate-500 mb-1"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div><div id="calGrid" class="grid grid-cols-7 gap-1"></div></div>
 <div class="bg-white rounded-2xl border p-5"><h3 class="font-bold">📋 Tasks • <span id="todayCount">3</span></h3><div id="taskList" class="space-y-2 mt-3"></div><div class="flex gap-2 mt-3"><input id="newTask" placeholder="New task..." class="flex-1 border rounded-full px-4 py-2 text-sm outline-none"><button onclick="addTask()" class="bg-blue-600 text-white px-4 rounded-full font-bold">+</button></div></div>
 </div></div>
-
-<!-- COURSES -->
 <div id="page-courses" class="page space-y-5">
 <section class="bg-white rounded-2xl border p-5 grid md:grid-cols-4 gap-4">
 <div><p class="text-slate-500 text-sm">Overall Progress</p><p class="text-[28px] font-extrabold" id="overallPct">68%</p><div class="h-2 bg-slate-100 rounded-full overflow-hidden mt-1"><div id="overallBar" class="h-full bg-blue-600" style="width:68%"></div></div></div>
@@ -126,8 +114,6 @@ html<!DOCTYPE html>
 <div class="text-center bg-purple-50 rounded-xl p-3"><p class="text-2xl font-bold text-purple-600">4</p><p class="text-xs text-slate-500">Certificates</p></div></section>
 <input id="searchCourse" oninput="renderCourses()" placeholder="🔍 Search courses..." class="w-full border rounded-full px-5 py-3 bg-white outline-none">
 <div id="courseGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div></div>
-
-<!-- PAST PAPERS & BOTS -->
 <div id="page-papers" class="page space-y-5">
 <section class="bg-gradient-to-r from-blue-600 to-purple-600 rounded-[18px] p-6 text-white"><h1 class="text-[28px] font-bold">📚 Past Papers & Bots</h1><p class="text-blue-100">KCSE + University • Practice • Marking • Explain • 140 Questions</p></section>
 <div class="flex bg-white border rounded-full p-1 w-fit"><button id="toggleKCSE" onclick="switchPaperMode('KCSE')" class="px-6 py-2 rounded-full font-semibold text-sm text-slate-500">📚 KCSE</button><button id="toggleUNI" onclick="switchPaperMode('UNI')" class="px-6 py-2 rounded-full bg-blue-600 text-white font-semibold text-sm">🎓 UNIVERSITY</button></div>
@@ -135,8 +121,6 @@ html<!DOCTYPE html>
 <div id="paperChat" class="bg-white border rounded-2xl p-5 hidden"><div class="flex justify-between items-center"><div><p id="paperChatTitle" class="font-bold text-[18px]">Bot</p><p id="paperChatSub" class="text-slate-500 text-sm">10 Past Paper Questions</p></div><button onclick="closePaperChat()" class="w-8 h-8 border rounded-full">✕</button></div><div id="paperMsgs" class="space-y-3 mt-4 max-h-[320px] overflow-y-auto"></div><div class="flex gap-2 mt-4 flex-wrap"><button onclick="paperPractice()" class="bg-blue-600 text-white px-4 py-2 rounded-full font-semibold text-sm">📝 Practice</button><button onclick="paperExplain()" class="bg-amber-400 px-4 py-2 rounded-full font-semibold text-sm">💡 Explain</button><button onclick="paperNext()" class="border px-4 py-2 rounded-full font-semibold text-sm">⏭ Next Q</button></div><div class="flex gap-2 mt-3"><input id="paperAns" placeholder="Type your answer..." class="flex-1 border rounded-full px-4 py-2.5 text-sm outline-none"><button onclick="paperMark()" class="bg-green-600 text-white px-5 rounded-full font-bold text-sm">✅ Mark Me</button></div><p id="paperScore" class="text-sm font-semibold mt-3 text-blue-600">Score: 0 • Attempted: 0 • Streak: 0 🔥</p></div>
 <div class="bg-white border rounded-2xl p-5"><h3 class="font-bold">📖 Past Papers Library</h3><p class="text-slate-500 text-sm">Tap a paper to open its Bot</p><div id="paperLibrary" class="space-y-2 mt-3"></div></div>
 </div>
-
-<!-- ADMIN -->
 <div id="page-admin" class="page space-y-5">
 <section class="bg-slate-900 text-white rounded-2xl p-5 flex flex-col md:flex-row justify-between gap-4"><div><h1 class="text-[26px] font-bold">Welcome back, Admin Troy 👑</h1><p class="text-slate-400">Live data from Supabase.</p></div><button onclick="addUser()" class="bg-blue-600 text-white px-4 py-2.5 rounded-full font-semibold self-start">+ Add User</button></section>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -307,8 +291,7 @@ function renderUsers(){
 async function togglePlan(id){ let u=users.find(x=>x.id===id); if(!u) return; let newPlan=u.plan==='Premium'?'Free':'Premium'; await supabase.from('profiles').update({plan:newPlan}).eq('id',id); u.plan=newPlan; renderUsers(); showToast(u.full_name+' now '+newPlan); }
 async function deleteUser(id){ if(!confirm('Delete this user profile?')) return; await supabase.from('profiles').delete().eq('id',id); users=users.filter(u=>u.id!==id); renderUsers(); showToast('User deleted'); }
 async function addUser(){ let n=prompt('New user name:'); if(!n) return; let e=prompt('Email:'); if(!e) return; let {data}=await supabase.from('profiles').insert([{full_name:n,email:e,plan:'Free',points:0}]).select().single(); if(data){ users.unshift(data); renderUsers(); showToast('User added: '+n); } }
-
-// ===== PAST PAPERS & BOTS =====
+// ===== PAST PAPERS & BOTS - FIXED =====
 let paperMode='UNI', paperUnit=null, paperQIndex=0, paperScore=0, paperTotal=0, paperStreak=0;
 const UNIVERSITY_PAPERS={
 "Calculus 2":{code:"CALC 202",bot:"Calculus 2 Bot",icon:"🧮",questions:[
@@ -355,7 +338,7 @@ const UNIVERSITY_PAPERS={
 {year:2024,q:"ETL vs ELT - 2 differences",marks:4,answer:"ETL transforms before load, ELT after",explain:"ELT for big data/cloud"},
 {year:2024,q:"What is Slowly Changing Dimension Type 1?",marks:3,answer:"Overwrite old value, no history",explain:"Type 2 keeps history"},
 {year:2023,q:"Why do we need Data Warehouse?",marks:3,answer:"Single source of truth, historical analysis",explain:"Separate from operational DB"}]},
-"Data Mining & Wrangling":{code:"DM 303",bot:"Data Mining Bot",icon:"🧹",questions:[
+"Data Mining and Wrangling":{code:"DM 303",bot:"Data Mining Bot",icon:"🧹",questions:[
 {year:2023,q:"Clean dataset: Age=[20,?,25], Salary=[50000,999999,55000]",marks:5,answer:"Fill age mean 22.5, fix outlier salary",explain:"Missing->mean, outlier->IQR"},
 {year:2023,q:"Find support & confidence for {Milk}->{Bread}. Total=10, Milk=6, Both=4",marks:4,answer:"Support=40%, Confidence=66.7%",explain:"Support=Both/Total, Conf=Both/Milk"},
 {year:2024,q:"Normalize [10,20,30] Min-Max to [0,1]",marks:3,answer:"[0, 0.5, 1]",explain:"(x-min)/(max-min)"},
@@ -427,30 +410,30 @@ const KCSE_PAPERS={
 {year:2023,q:"Tafsiri 'school' kwa Kiswahili",marks:1,answer:"shule",explain:"Nomino"},
 {year:2023,q:"Andika wingi wa 'mtoto'",marks:1,answer:"watoto",explain:"M/Wa"},
 {year:2024,q:"Nini ni kitenzi? Toa mfano",marks:2,answer:"Neno la kitendo. E.g. anakula",explain:"Kitendo"},
-{year:2024,q:"Taja nomino 2",marks:2,answer:"Mwalimu, kitabu (yoyote)",explain:"Jina la mtu/kitu"},
+{year:2024,q:"Taja nomino 2",marks:2,answer:"Mwalimu, kitabu",explain:"Jina la mtu/kitu"},
 {year:2022,q:"'Mimi ni mwanafunzi' - tambua kiwakilishi",marks:1,answer:"Mimi",explain:"Kiwakilishi cha nafsi"},
 {year:2022,q:"Andika kinyume cha 'kubwa'",marks:1,answer:"kidogo / dogo",explain:"Kinyume"},
 {year:2023,q:"Insha ni nini?",marks:2,answer:"Makala / maandishi ya kueleza jambo",explain:"Utangulizi, mwili, hitimisho"},
 {year:2024,q:"Tafsiri 'I am happy' - 'Nina ___'",marks:1,answer:"furaha",explain:"Nina furaha"},
 {year:2024,q:"Chagua sahihi: 'Juma ___ shule' (anaenda / wanaenda)",marks:1,answer:"anaenda",explain:"Umoja"},
-{year:2023,q:"Fasihi simulizi ni nini? Toa mfano",marks:3,answer:"Hadithi, methali, nyimbo zinazopitishwa kwa mdomo",explain:"E.g. methali: Haraka haraka..."}]},
+{year:2023,q:"Fasihi simulizi ni nini? Toa mfano",marks:3,answer:"Hadithi, methali, nyimbo zinazopitishwa kwa mdomo",explain:"E.g. methali"}]},
 "History":{code:"KCSE HIST",bot:"History Bot",icon:"🏛️",questions:[
 {year:2023,q:"When did Kenya get independence?",marks:1,answer:"12 Dec 1963",explain:"From Britain"},
 {year:2023,q:"Who was first President of Kenya?",marks:1,answer:"Jomo Kenyatta",explain:"1964-1978"},
-{year:2024,q:"Name 2 sources of history",marks:2,answer:"Oral, written, archaeology (any 2)",explain:"Sources"},
+{year:2024,q:"Name 2 sources of history",marks:2,answer:"Oral, written, archaeology",explain:"Sources"},
 {year:2024,q:"What is trade?",marks:2,answer:"Exchange of goods/services",explain:"Barter / money"},
 {year:2022,q:"Name capital of Kenya in 1963",marks:1,answer:"Nairobi",explain:"Still capital"},
 {year:2022,q:"What is nationalism?",marks:2,answer:"Love / pride for one's nation",explain:"Fight for independence"},
 {year:2023,q:"Give 2 reasons for scramble for Africa",marks:2,answer:"Raw materials, markets, prestige",explain:"Berlin 1884-85"},
 {year:2024,q:"Who was Mau Mau leader? (one)",marks:1,answer:"Dedan Kimathi",explain:"Freedom fighter"},
 {year:2024,q:"What is democracy?",marks:2,answer:"Rule by people, through voting",explain:"Free elections"},
-{year:2023,q:"Name 2 Kenyan communities",marks:2,answer:"Kikuyu, Luo, Luhya (any 2)",explain:"43 communities"}]},
+{year:2023,q:"Name 2 Kenyan communities",marks:2,answer:"Kikuyu, Luo, Luhya",explain:"43 communities"}]},
 "CRE":{code:"KCSE CRE",bot:"CRE Bot",icon:"⛪",questions:[
 {year:2023,q:"Who created the world according to Genesis?",marks:1,answer:"God",explain:"Genesis 1"},
 {year:2023,q:"Name first man and woman in Bible",marks:2,answer:"Adam and Eve",explain:"Garden of Eden"},
 {year:2024,q:"How many disciples did Jesus have?",marks:1,answer:"12",explain:"Apostles"},
 {year:2024,q:"What is prayer?",marks:2,answer:"Talking / communicating with God",explain:"Worship"},
-{year:2022,q:"Name 2 books in Old Testament",marks:2,answer:"Genesis, Exodus (any 2)",explain:"39 books"},
+{year:2022,q:"Name 2 books in Old Testament",marks:2,answer:"Genesis, Exodus",explain:"39 books"},
 {year:2022,q:"Who betrayed Jesus?",marks:1,answer:"Judas Iscariot",explain:"For 30 silver coins"},
 {year:2023,q:"What is the Golden Rule?",marks:2,answer:"Do to others as you want done to you",explain:"Matthew 7:12"},
 {year:2024,q:"Define faith",marks:2,answer:"Belief / trust in God without seeing",explain:"Hebrews 11:1"},
@@ -459,8 +442,8 @@ const KCSE_PAPERS={
 "Geography":{code:"KCSE GEO",bot:"Geography Bot",icon:"🌍",questions:[
 {year:2023,q:"What is the capital of Kenya?",marks:1,answer:"Nairobi",explain:"Largest city"},
 {year:2023,q:"Name longest river in Kenya",marks:1,answer:"Tana River",explain:"~1000km"},
-{year:2024,q:"What is climate?",marks:2,answer:"Average weather over long time (30+ yrs)",explain:"vs weather = short term"},
-{year:2024,q:"Name 2 types of rainfall",marks:2,answer:"Convectional, Relief, Cyclonic (any 2)",explain:"Processes"},
+{year:2024,q:"What is climate?",marks:2,answer:"Average weather over long time",explain:"vs weather = short term"},
+{year:2024,q:"Name 2 types of rainfall",marks:2,answer:"Convectional, Relief, Cyclonic",explain:"Processes"},
 {year:2022,q:"What is a map scale?",marks:2,answer:"Ratio of map distance to ground distance",explain:"E.g. 1:50,000"},
 {year:2022,q:"Name largest desert in world",marks:1,answer:"Sahara",explain:"Africa"},
 {year:2023,q:"What causes day and night?",marks:2,answer:"Rotation of earth on its axis",explain:"24 hrs"},
@@ -476,8 +459,22 @@ function switchPaperMode(m){
 }
 function renderPaperBots(){
   const data = paperMode==='UNI' ? UNIVERSITY_PAPERS : KCSE_PAPERS;
-  document.getElementById('paperBotGrid').innerHTML = Object.keys(data).map(k=>{ const b=data[k]; return `<div class="bg-white border rounded-2xl p-4 cursor-pointer card-hover" onclick="openPaperBot('${k}')"><div class="flex gap-3"><div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-2xl">${b.icon}</div><div><p class="font-bold">${b.bot}</p><p class="text-slate-500 text-sm">${b.code} • 10 Qs</p></div></div><button class="mt-3 w-full bg-blue-600 text-white py-2 rounded-full text-sm font-semibold">Start Practice →</button></div>`; }).join('');
-  document.getElementById('paperLibrary').innerHTML = Object.keys(data).map(k=>{ const b=data[k]; return `<div class="flex justify-between items-center border rounded-xl p-3 cursor-pointer" onclick="openPaperBot('${k}')"><div><p class="font-semibold text-sm">${b.icon} ${k} — ${b.code}</p><p class="text-slate-500 text-xs">Past Papers 2022-2024 • 10 Questions</p></div><span class="text-blue-600 text-sm font-semibold">Open →</span></div>`; }).join('');
+  const keys = Object.keys(data);
+  document.getElementById('paperBotGrid').innerHTML = keys.map((k,i)=>{
+    const b=data[k];
+    return `<div class="bg-white border rounded-2xl p-4 cursor-pointer card-hover" data-bot-index="${i}"><div class="flex gap-3"><div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-2xl">${b.icon}</div><div><p class="font-bold">${b.bot}</p><p class="text-slate-500 text-sm">${b.code} • 10 Qs</p></div></div><button class="mt-3 w-full bg-blue-600 text-white py-2 rounded-full text-sm font-semibold">Start Practice →</button></div>`;
+  }).join('');
+  document.getElementById('paperLibrary').innerHTML = keys.map((k,i)=>{
+    const b=data[k];
+    return `<div class="flex justify-between items-center border rounded-xl p-3 cursor-pointer" data-bot-index="${i}"><div><p class="font-semibold text-sm">${b.icon} ${k} — ${b.code}</p><p class="text-slate-500 text-xs">Past Papers 2022-2024 • 10 Questions</p></div><span class="text-blue-600 text-sm font-semibold">Open →</span></div>`;
+  }).join('');
+  document.querySelectorAll('[data-bot-index]').forEach(el=>{
+    el.onclick = ()=>{
+      const idx = Number(el.getAttribute('data-bot-index'));
+      const unitName = Object.keys(paperMode==='UNI' ? UNIVERSITY_PAPERS : KCSE_PAPERS)[idx];
+      openPaperBot(unitName);
+    };
+  });
 }
 function openPaperBot(unit){
   paperUnit=unit; paperQIndex=0;
@@ -486,7 +483,8 @@ function openPaperBot(unit){
   document.getElementById('paperChatTitle').textContent = data[unit].bot;
   document.getElementById('paperChatSub').textContent = data[unit].code + ' • 10 Past Paper Questions';
   document.getElementById('paperMsgs').innerHTML='';
-  paperAddMsg(`Karibu! I'm your ${data[unit].bot} 🎓<br>I have 10 past paper questions. Tap <b>Practice</b> to start, answer, then <b>Mark Me</b>.`, false);
+  paperAddMsg(`Karibu! I'm your ${data[unit].bot} 🎓<br>I have 10 past paper questions.`, false);
+  setTimeout(()=>{ paperPractice(); }, 300);
   document.getElementById('paperChat').scrollIntoView({behavior:'smooth'});
 }
 function paperGetQ(){ const data = paperMode==='UNI' ? UNIVERSITY_PAPERS : KCSE_PAPERS; return data[paperUnit].questions[paperQIndex]; }
@@ -509,7 +507,6 @@ async function paperMark(){
 }
 function paperNext(){ if(!paperUnit) return; paperQIndex = (paperQIndex+1)%10; paperPractice(); }
 function closePaperChat(){ document.getElementById('paperChat').classList.add('hidden'); document.getElementById('paperMsgs').innerHTML=''; paperScore=0; paperTotal=0; paperStreak=0; }
-// Init
 renderCourses(); renderCal(); renderTutors(); renderPaperBots(); showPage('login');
 </script>
 </body>
