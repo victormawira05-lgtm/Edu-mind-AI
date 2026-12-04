@@ -57,26 +57,20 @@
 <div class="grid grid-cols-2 gap-3"><button onclick="socialLogin('Google')" class="border rounded-full py-3 font-semibold text-sm">G &nbsp;Google</button><button onclick="socialLogin('Apple')" class="border rounded-full py-3 font-semibold text-sm">🍎 &nbsp;Apple</button></div>
 </div></div></div></div>
 <div id="page-dashboard" class="page active space-y-5">
-<section class="bg-[#2563eb] rounded-[18px] p-5 sm:p-7 text-white relative overflow-hidden">
+<section class="bg-[#2563eb] rounded-[18px] p-5 sm:p-7 text-white">
 <h1 class="text-[28px] sm:text-[32px] font-bold">Good evening, <span id="userName">Troy</span>! 🌟</h1>
 <p class="text-blue-100 mt-1">Ready to continue? You're doing amazing!</p>
 <div class="flex flex-wrap gap-2.5 mt-4">
 <button onclick="showPage('recommendations')" class="bg-white/20 border border-white/20 px-4 py-2.5 rounded-full font-semibold">🧠 View AI Recommendations</button>
 <button onclick="showPage('papers')" class="bg-white text-blue-700 px-4 py-2.5 rounded-full font-semibold">📚 Past Papers & Bots</button>
 <button onclick="showPage('admin')" class="bg-red-600 px-4 py-2.5 rounded-full font-semibold">👑 Admin Dashboard</button>
-</div>
-<div class="flex flex-wrap gap-3 mt-5">
-<div class="bg-white/20 rounded-2xl px-4 py-3 min-w-[180px]"><p class="text-blue-100 text-sm">This Week</p><p class="font-bold">4/5 Goals Completed</p></div>
-<div class="bg-white/20 rounded-2xl px-4 py-3 min-w-[140px]"><p class="text-blue-100 text-sm">Level</p><p class="font-bold">Beginner</p></div>
 </div></section>
 <section class="bg-[#fffbeb] border rounded-2xl p-4 flex flex-col md:flex-row md:items-center gap-4">
 <div class="flex gap-3 flex-1"><div class="w-11 h-11 bg-orange-100 rounded-full flex items-center justify-center text-xl shrink-0">👑</div>
 <div><p class="font-bold">You're on the <span id="planLabel">Free</span> Plan</p><p class="text-slate-600 text-[14px]">Upgrade to Premium for unlimited access</p></div></div>
 <button onclick="upgrade()" class="bg-gradient-to-r from-orange-500 to-yellow-400 text-white font-bold px-5 py-2.5 rounded-full">👑 Upgrade Now</button></section>
 <div class="grid lg:grid-cols-[1fr_360px] gap-5 items-start">
-<section class="bg-white rounded-2xl border p-5">
-<div class="flex justify-between"><h2 class="font-bold text-[19px]">Continue Learning</h2><button onclick="showPage('courses')" class="text-blue-600 font-medium">View All</button></div>
-<div id="dashCourses" class="mt-4 space-y-3"></div></section>
+<section class="bg-white rounded-2xl border p-5"><div class="flex justify-between"><h2 class="font-bold text-[19px]">Continue Learning</h2><button onclick="showPage('courses')" class="text-blue-600 font-medium">View All</button></div><div id="dashCourses" class="mt-4 space-y-3"></div></section>
 <section class="bg-white rounded-2xl border overflow-hidden">
 <div class="p-4 flex items-center gap-3 border-b"><div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-full flex items-center justify-center text-white">🤖</div><div><p class="font-bold">AI Tutor</p><p class="text-green-600 text-sm">● Online</p></div><span class="ml-auto bg-blue-50 text-blue-600 text-xs px-2 py-1 rounded-full">GPT • Ready</span></div>
 <div id="chat" class="p-4 h-[220px] overflow-y-auto space-y-3 bg-slate-50/50"><div class="bg-white border rounded-2xl rounded-tl-md p-3 text-[14px] max-w-[90%]">Hi Troy! I'm your AI tutor. What would you like to work on today?</div></div>
@@ -86,48 +80,66 @@
 <section><h2 class="font-bold text-[19px] mb-3">Explore Subjects</h2><div class="grid grid-cols-2 md:grid-cols-4 gap-3" id="subjects"></div></section>
 </div>
 <div id="page-recommendations" class="page space-y-5">
-<section class="bg-gradient-to-r from-blue-600 to-purple-600 rounded-[18px] p-6 text-white flex flex-col md:flex-row justify-between gap-4">
-<div><h1 class="text-[28px] font-bold">🧠 Your AI Study Plan</h1><p class="text-blue-100">Based on progress, weak topics & exam date.</p></div>
-<button onclick="genPlan()" class="bg-white text-blue-700 font-bold px-5 py-3 rounded-full self-start md:self-center">✨ Regenerate Plan</button></section>
-<div class="grid lg:grid-cols-[1fr_340px] gap-5 items-start">
-<div class="space-y-4"><h2 class="font-bold text-[19px]">Today's Priority</h2><div id="recList" class="space-y-3"></div>
-<section class="bg-white rounded-2xl border p-5"><h3 class="font-bold">🎯 AI Quiz - BCE 211</h3><p class="text-slate-500 text-sm mt-1">What is LBP for centre 4 with neighbours [5,8,1,5,1,3,7,2]?</p>
-<div class="grid grid-cols-2 gap-2 mt-3"><button onclick="answerQuiz(this,true)" class="border rounded-xl py-2.5">A. 23</button><button onclick="answerQuiz(this,false)" class="border rounded-xl py-2.5">B. 82</button><button onclick="answerQuiz(this,false)" class="border rounded-xl py-2.5">C. 161</button><button onclick="answerQuiz(this,false)" class="border rounded-xl py-2.5">D. 255</button></div><p id="quizResult" class="mt-2 text-sm font-semibold"></p></section></div>
-<div class="space-y-4"><div class="bg-white rounded-2xl border p-5"><h3 class="font-bold">📈 Predicted Score</h3><div class="text-center my-3"><span class="text-[48px] font-extrabold text-blue-600">78%</span></div><div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-blue-600" style="width:78%"></div></div></div>
-<div class="bg-[#fffbeb] border rounded-2xl p-5"><h3 class="font-bold">💡 AI Insight</h3><p class="text-sm text-slate-600 mt-1" id="insight">Strong in Algebra (75%) but weak in Filtering (40%). Spend 20 mins on Median vs Gaussian today.</p></div></div>
-</div></div>
+<section class="bg-gradient-to-r from-blue-600 to-purple-600 rounded-[18px] p-6 text-white flex flex-col md:flex-row justify-between gap-4"><div><h1 class="text-[28px] font-bold">🧠 Your AI Study Plan</h1><p class="text-blue-100">Based on progress, weak topics & exam date.</p></div><button onclick="genPlan()" class="bg-white text-blue-700 font-bold px-5 py-3 rounded-full self-start md:self-center">✨ Regenerate Plan</button></section>
+<div class="grid lg:grid-cols-[1fr_340px] gap-5 items-start"><div class="space-y-4"><h2 class="font-bold text-[19px]">Today's Priority</h2><div id="recList" class="space-y-3"></div>
+<section class="bg-white rounded-2xl border p-5"><h3 class="font-bold">🎯 AI Quiz - BCE 211</h3><p class="text-slate-500 text-sm mt-1">What is LBP for centre 4 with neighbours [5,8,1,5,1,3,7,2]?</p><div class="grid grid-cols-2 gap-2 mt-3"><button onclick="answerQuiz(this,true)" class="border rounded-xl py-2.5">A. 23</button><button onclick="answerQuiz(this,false)" class="border rounded-xl py-2.5">B. 82</button><button onclick="answerQuiz(this,false)" class="border rounded-xl py-2.5">C. 161</button><button onclick="answerQuiz(this,false)" class="border rounded-xl py-2.5">D. 255</button></div><p id="quizResult" class="mt-2 text-sm font-semibold"></p></section></div>
+<div class="space-y-4"><div class="bg-white rounded-2xl border p-5"><h3 class="font-bold">📈 Predicted Score</h3><div class="text-center my-3"><span class="text-[48px] font-extrabold text-blue-600">78%</span></div><div class="h-2 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-blue-600" style="width:78%"></div></div></div><div class="bg-[#fffbeb] border rounded-2xl p-5"><h3 class="font-bold">💡 AI Insight</h3><p class="text-sm text-slate-600 mt-1" id="insight">Strong in Algebra (75%) but weak in Filtering (40%). Spend 20 mins on Median vs Gaussian today.</p></div></div></div></div>
 <div id="page-tutors" class="page space-y-5">
 <section class="bg-gradient-to-r from-blue-600 to-purple-600 rounded-[18px] p-6 text-white"><h1 class="text-[28px] font-bold">👩‍🏫 Subject Tutors</h1><p class="text-blue-100">Chat with AI tutors or book a live human tutor.</p></section>
-<input id="searchTutor" oninput="renderTutors()" placeholder="🔍 Search tutor..." class="w-full border rounded-full px-5 py-3 bg-white outline-none">
-<div id="tutorGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div></div>
+<input id="searchTutor" oninput="renderTutors()" placeholder="🔍 Search tutor..." class="w-full border rounded-full px-5 py-3 bg-white outline-none"><div id="tutorGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div></div>
 <div id="page-calendar" class="page space-y-5">
 <section class="bg-blue-600 rounded-[18px] p-6 text-white flex flex-col md:flex-row justify-between gap-4"><div><h1 class="text-[28px] font-bold">🗓 Study Calendar</h1><p class="text-blue-100">Plan your week. Saved to Supabase.</p></div><div class="flex gap-2"><button onclick="addTask()" class="bg-white text-blue-700 font-bold px-5 py-2.5 rounded-full">+ Add Task</button><button onclick="autoSchedule()" class="bg-white/20 border border-white/30 font-bold px-5 py-2.5 rounded-full">✨ AI Auto-Schedule</button></div></section>
-<div class="grid lg:grid-cols-[1fr_320px] gap-5 items-start">
-<div class="bg-white rounded-2xl border p-4"><h2 class="font-bold text-[18px] mb-3">This Week • Nov 23 - 29, 2026</h2><div class="grid grid-cols-7 gap-1 text-center text-xs font-semibold text-slate-500 mb-1"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div><div id="calGrid" class="grid grid-cols-7 gap-1"></div></div>
-<div class="bg-white rounded-2xl border p-5"><h3 class="font-bold">📋 Tasks • <span id="todayCount">3</span></h3><div id="taskList" class="space-y-2 mt-3"></div><div class="flex gap-2 mt-3"><input id="newTask" placeholder="New task..." class="flex-1 border rounded-full px-4 py-2 text-sm outline-none"><button onclick="addTask()" class="bg-blue-600 text-white px-4 rounded-full font-bold">+</button></div></div>
-</div></div>
+<div class="grid lg:grid-cols-[1fr_320px] gap-5 items-start"><div class="bg-white rounded-2xl border p-4"><h2 class="font-bold text-[18px] mb-3">This Week • Nov 23 - 29, 2026</h2><div class="grid grid-cols-7 gap-1 text-center text-xs font-semibold text-slate-500 mb-1"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div><div id="calGrid" class="grid grid-cols-7 gap-1"></div></div><div class="bg-white rounded-2xl border p-5"><h3 class="font-bold">📋 Tasks • <span id="todayCount">3</span></h3><div id="taskList" class="space-y-2 mt-3"></div><div class="flex gap-2 mt-3"><input id="newTask" placeholder="New task..." class="flex-1 border rounded-full px-4 py-2 text-sm outline-none"><button onclick="addTask()" class="bg-blue-600 text-white px-4 rounded-full font-bold">+</button></div></div></div></div>
 <div id="page-courses" class="page space-y-5">
-<section class="bg-white rounded-2xl border p-5 grid md:grid-cols-4 gap-4">
-<div><p class="text-slate-500 text-sm">Overall Progress</p><p class="text-[28px] font-extrabold" id="overallPct">68%</p><div class="h-2 bg-slate-100 rounded-full overflow-hidden mt-1"><div id="overallBar" class="h-full bg-blue-600" style="width:68%"></div></div></div>
-<div class="text-center bg-blue-50 rounded-xl p-3"><p class="text-2xl font-bold text-blue-600" id="enrolledCount">6</p><p class="text-xs text-slate-500">Enrolled</p></div>
-<div class="text-center bg-green-50 rounded-xl p-3"><p class="text-2xl font-bold text-green-600">8</p><p class="text-xs text-slate-500">Completed</p></div>
-<div class="text-center bg-purple-50 rounded-xl p-3"><p class="text-2xl font-bold text-purple-600">4</p><p class="text-xs text-slate-500">Certificates</p></div></section>
-<input id="searchCourse" oninput="renderCourses()" placeholder="🔍 Search courses..." class="w-full border rounded-full px-5 py-3 bg-white outline-none">
-<div id="courseGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div></div>
+<section class="bg-white rounded-2xl border p-5 grid md:grid-cols-4 gap-4"><div><p class="text-slate-500 text-sm">Overall Progress</p><p class="text-[28px] font-extrabold" id="overallPct">68%</p><div class="h-2 bg-slate-100 rounded-full overflow-hidden mt-1"><div id="overallBar" class="h-full bg-blue-600" style="width:68%"></div></div></div><div class="text-center bg-blue-50 rounded-xl p-3"><p class="text-2xl font-bold text-blue-600" id="enrolledCount">6</p><p class="text-xs text-slate-500">Enrolled</p></div><div class="text-center bg-green-50 rounded-xl p-3"><p class="text-2xl font-bold text-green-600">8</p><p class="text-xs text-slate-500">Completed</p></div><div class="text-center bg-purple-50 rounded-xl p-3"><p class="text-2xl font-bold text-purple-600">4</p><p class="text-xs text-slate-500">Certificates</p></div></section>
+<input id="searchCourse" oninput="renderCourses()" placeholder="🔍 Search courses..." class="w-full border rounded-full px-5 py-3 bg-white outline-none"><div id="courseGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div></div>
+
+<!-- PAST PAPERS + PREDICTION + GEMINI -->
 <div id="page-papers" class="page space-y-5">
-<section class="bg-gradient-to-r from-blue-600 to-purple-600 rounded-[18px] p-6 text-white"><h1 class="text-[28px] font-bold">📚 Past Papers & Bots</h1><p class="text-blue-100">KCSE + University • Practice • Marking • Explain • 140 Questions</p></section>
-<div class="flex bg-white border rounded-full p-1 w-fit"><button id="toggleKCSE" onclick="switchPaperMode('KCSE')" class="px-6 py-2 rounded-full font-semibold text-sm text-slate-500">📚 KCSE</button><button id="toggleUNI" onclick="switchPaperMode('UNI')" class="px-6 py-2 rounded-full bg-blue-600 text-white font-semibold text-sm">🎓 UNIVERSITY</button></div>
-<div id="paperBotGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-<div id="paperChat" class="bg-white border rounded-2xl p-5 hidden"><div class="flex justify-between items-center"><div><p id="paperChatTitle" class="font-bold text-[18px]">Bot</p><p id="paperChatSub" class="text-slate-500 text-sm">10 Past Paper Questions</p></div><button onclick="closePaperChat()" class="w-8 h-8 border rounded-full">✕</button></div><div id="paperMsgs" class="space-y-3 mt-4 max-h-[320px] overflow-y-auto"></div><div class="flex gap-2 mt-4 flex-wrap"><button onclick="paperPractice()" class="bg-blue-600 text-white px-4 py-2 rounded-full font-semibold text-sm">📝 Practice</button><button onclick="paperExplain()" class="bg-amber-400 px-4 py-2 rounded-full font-semibold text-sm">💡 Explain</button><button onclick="paperNext()" class="border px-4 py-2 rounded-full font-semibold text-sm">⏭ Next Q</button></div><div class="flex gap-2 mt-3"><input id="paperAns" placeholder="Type your answer..." class="flex-1 border rounded-full px-4 py-2.5 text-sm outline-none"><button onclick="paperMark()" class="bg-green-600 text-white px-5 rounded-full font-bold text-sm">✅ Mark Me</button></div><p id="paperScore" class="text-sm font-semibold mt-3 text-blue-600">Score: 0 • Attempted: 0 • Streak: 0 🔥</p></div>
-<div class="bg-white border rounded-2xl p-5"><h3 class="font-bold">📖 Past Papers Library</h3><p class="text-slate-500 text-sm">Tap a paper to open its Bot</p><div id="paperLibrary" class="space-y-2 mt-3"></div></div>
+<section class="bg-gradient-to-r from-blue-600 to-purple-600 rounded-[18px] p-6 text-white"><h1 class="text-[28px] font-bold">📚 Past Papers & Bots</h1><p class="text-blue-100">From <b>pastPapersData</b> • <span id="totalQsLabel">0</span> Questions • Predict 2026 • Gemini AI Exam</p></section>
+
+<div class="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-2xl p-5">
+<h3 class="font-bold text-[18px]">🔮 Predicted Topics for 2026</h3>
+<p class="text-slate-600 text-sm">40% frequency + 40% gap since last tested + 20% mark weight</p>
+<div class="flex flex-wrap gap-2 mt-3">
+<select id="predictSubject" class="border rounded-full px-4 py-2.5 bg-white text-sm outline-none flex-1 min-w-[180px]"></select>
+<button onclick="showPredictedTopics()" class="bg-gradient-to-r from-orange-500 to-yellow-400 text-white font-bold px-5 py-2.5 rounded-full text-sm">🔮 Predict Topics</button>
+<button onclick="predictAllSubjects()" class="border bg-white px-4 py-2.5 rounded-full font-semibold text-sm">Predict All</button>
 </div>
+<div id="predictedList" class="space-y-2 mt-4"></div>
+
+<!-- GEMINI -->
+<div class="mt-4 bg-white border rounded-2xl p-4">
+<h4 class="font-bold">🤖 Gemini AI — Generate Predicted 2026 Exam</h4>
+<p class="text-slate-500 text-xs mt-1">Uses your predicted topics above to generate 5 MCQs likely in 2026. Get key free at aistudio.google.com</p>
+<div class="flex flex-col sm:flex-row gap-2 mt-3">
+<input id="geminiKeyInput" type="password" placeholder="Paste Gemini API Key here (AIza...)" class="flex-1 border rounded-full px-4 py-2.5 text-sm outline-none">
+<button onclick="saveGeminiKey()" class="bg-slate-900 text-white px-4 py-2.5 rounded-full font-semibold text-sm">💾 Save Key</button>
+</div>
+<p id="geminiKeyStatus" class="text-xs mt-2 text-slate-500">No key saved yet. App will use offline fallback questions if no key.</p>
+<div class="flex flex-wrap gap-2 mt-3">
+<button id="genExamBtn" onclick="handleGenerateExam()" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold px-5 py-2.5 rounded-full text-sm">✨ Generate Predicted Exam with Gemini</button>
+<button onclick="copyExam()" class="border px-4 py-2.5 rounded-full font-semibold text-sm">📋 Copy Exam</button>
+</div>
+<div id="geminiExamBox" class="hidden mt-4 bg-slate-50 border rounded-xl p-4 text-sm leading-relaxed whitespace-pre-wrap"></div>
+<div id="geminiLoading" class="hidden mt-3 text-sm font-semibold text-blue-600">🤖 Gemini is generating your 2026 exam... please wait ~5s</div>
+</div>
+</div>
+
+<div class="flex flex-wrap gap-2">
+<select id="filterSubject" onchange="renderPaperBots()" class="border rounded-full px-4 py-2 bg-white text-sm outline-none"><option value="ALL">All Subjects</option></select>
+<select id="filterTopic" onchange="renderPaperBots()" class="border rounded-full px-4 py-2 bg-white text-sm outline-none"><option value="ALL">All Topics</option></select>
+<select id="filterYear" onchange="renderPaperBots()" class="border rounded-full px-4 py-2 bg-white text-sm outline-none"><option value="ALL">All Years</option></select>
+<input id="searchPaper" oninput="renderPaperBots()" placeholder="🔍 Search question, topic..." class="flex-1 min-w-[160px] border rounded-full px-4 py-2 bg-white text-sm outline-none">
+</div>
+<div id="paperBotGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+<div id="paperChat" class="bg-white border rounded-2xl p-5 hidden"><div class="flex justify-between items-center"><div><p id="paperChatTitle" class="font-bold text-[18px]">Bot</p><p id="paperChatSub" class="text-slate-500 text-sm">Past Paper Questions</p></div><button onclick="closePaperChat()" class="w-8 h-8 border rounded-full">✕</button></div><div id="paperMsgs" class="space-y-3 mt-4 max-h-[340px] overflow-y-auto"></div><div class="flex gap-2 mt-4 flex-wrap"><button onclick="paperPractice()" class="bg-blue-600 text-white px-4 py-2 rounded-full font-semibold text-sm">📝 Practice</button><button onclick="paperExplain()" class="bg-amber-400 px-4 py-2 rounded-full font-semibold text-sm">💡 Explain</button><button onclick="paperNext()" class="border px-4 py-2 rounded-full font-semibold text-sm">⏭ Next Q</button><button onclick="paperShowAnswer()" class="border px-4 py-2 rounded-full font-semibold text-sm">👁️ Show Answer</button></div><div class="flex gap-2 mt-3"><input id="paperAns" placeholder="Type your answer..." class="flex-1 border rounded-full px-4 py-2.5 text-sm outline-none"><button onclick="paperMark()" class="bg-green-600 text-white px-5 rounded-full font-bold text-sm">✅ Mark Me</button></div><p id="paperScore" class="text-sm font-semibold mt-3 text-blue-600">Score: 0 • Attempted: 0 • Streak: 0 🔥</p></div>
+<div class="bg-white border rounded-2xl p-5"><h3 class="font-bold">📖 Past Papers Library</h3><p class="text-slate-500 text-sm">Tap a question to practice it directly</p><div id="paperLibrary" class="space-y-2 mt-3"></div></div>
+</div>
+
 <div id="page-admin" class="page space-y-5">
 <section class="bg-slate-900 text-white rounded-2xl p-5 flex flex-col md:flex-row justify-between gap-4"><div><h1 class="text-[26px] font-bold">Welcome back, Admin Troy 👑</h1><p class="text-slate-400">Live data from Supabase.</p></div><button onclick="addUser()" class="bg-blue-600 text-white px-4 py-2.5 rounded-full font-semibold self-start">+ Add User</button></section>
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-<div class="bg-white border rounded-2xl p-4"><p class="text-slate-500 text-sm">Total Users</p><p class="text-[28px] font-extrabold" id="adminTotalUsers">-</p></div>
-<div class="bg-white border rounded-2xl p-4"><p class="text-slate-500 text-sm">Total Courses</p><p class="text-[28px] font-extrabold" id="adminTotalCourses">-</p></div>
-<div class="bg-white border rounded-2xl p-4"><p class="text-slate-500 text-sm">Total Tasks</p><p class="text-[28px] font-extrabold" id="adminTotalTasks">-</p></div>
-<div class="bg-white border rounded-2xl p-4"><p class="text-slate-500 text-sm">Your Points</p><p class="text-[28px] font-extrabold" id="adminPoints">-</p></div></div>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-3"><div class="bg-white border rounded-2xl p-4"><p class="text-slate-500 text-sm">Total Users</p><p class="text-[28px] font-extrabold" id="adminTotalUsers">-</p></div><div class="bg-white border rounded-2xl p-4"><p class="text-slate-500 text-sm">Total Courses</p><p class="text-[28px] font-extrabold" id="adminTotalCourses">-</p></div><div class="bg-white border rounded-2xl p-4"><p class="text-slate-500 text-sm">Total Tasks</p><p class="text-[28px] font-extrabold" id="adminTotalTasks">-</p></div><div class="bg-white border rounded-2xl p-4"><p class="text-slate-500 text-sm">Your Points</p><p class="text-[28px] font-extrabold" id="adminPoints">-</p></div></div>
 <div class="bg-white border rounded-2xl overflow-hidden"><div class="p-4 flex justify-between"><h3 class="font-bold">Recent Users</h3><input id="searchUser" oninput="renderUsers()" placeholder="🔍 Search user..." class="border rounded-full px-3 py-1.5 text-sm outline-none w-[180px]"></div><div class="overflow-x-auto"><table class="w-full text-sm"><thead class="bg-slate-50 text-left text-slate-500"><tr><th class="px-4 py-2.5">User</th><th class="px-4 py-2.5">Plan</th><th class="px-4 py-2.5">Points</th><th class="px-4 py-2.5">Action</th></tr></thead><tbody id="userRows"></tbody></table></div></div>
 </div>
 </main>
@@ -136,378 +148,167 @@
 const SUPABASE_URL = "https://eliswitgkynbwrkuwcpu.supabase.co";
 const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVsaXN2aXRna3lsYndya3V3Y3B1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUxODgwMzYsImV4cCI6MjExMDc2NDAzNn0.-8qrvCOc29otLUACnUCitrByOROeTntUfBofP2Gvwok";
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-let currentUser = null, pts = 0, mode = 'login', selectedDay = 24;
-let tasks = [{day:23,title:'CV - LBP Practice',time:'9:00 AM',done:true},{day:24,title:'Algebra Quiz Ch.3',time:'2:00 PM',done:false},{day:24,title:'Python - OpenCV Filters',time:'4:00 PM',done:false},{day:27,title:'BCE 211 CAT 1',time:'9:00 AM',done:false}];
-let users = [];
-let tutors = [
-{type:'AI',name:'Nova - Maths AI',subject:'Mathematics • Algebra',avatar:'🧮',rating:4.9,students:'12k',price:'Free',desc:'Linear equations, calculus, statistics.',color:'bg-blue-500'},
-{type:'AI',name:'Pixel - CV AI',subject:'Computer Vision • BCE 211',avatar:'💻',rating:5.0,students:'8k',price:'Free',desc:'LBP, Filtering, YOLO, Segmentation.',color:'bg-purple-500'},
-{type:'AI',name:'Data - Python AI',subject:'Data Science • Python',avatar:'📊',rating:4.8,students:'10k',price:'Free',desc:'Pandas, NumPy, ML, visualization.',color:'bg-orange-500'},
-{type:'Human',name:'Ms. Wanjiru',subject:'Mathematics • Physics',avatar:'👩‍🏫',rating:4.9,students:'240',price:'KSh 500 / hr',desc:'Zetech lecturer. 8 yrs experience.',color:'bg-green-500'},
-{type:'Human',name:'Mr. Otieno',subject:'Computer Science • CV',avatar:'👨‍🏫',rating:4.8,students:'180',price:'KSh 800 / hr',desc:'Ex-Google. Teaches CV & ML projects.',color:'bg-indigo-500'},
-{type:'Human',name:'Ms. Achieng',subject:'English • Communication',avatar:'👩‍🏫',rating:4.9,students:'320',price:'KSh 400 / hr',desc:'Essay, grammar, presentation skills.',color:'bg-pink-500'},
-];
-let courses = [
-{icon:'🧮',title:'Algebra: Linear Equations',cat:'Mathematics',prog:75,lessons:'12/16 lessons',time:'15 min left',color:'bg-blue-500'},
-{icon:'💻',title:'Computer Vision: LBP & Filtering',cat:'Computer Science',prog:60,lessons:'6/10 lessons',time:'20 min left',color:'bg-purple-500'},
-{icon:'📊',title:'Python for Data Science',cat:'Data Science',prog:40,lessons:'8/20 lessons',time:'30 min left',color:'bg-orange-500'},
-{icon:'🔬',title:'Physics: Mechanics',cat:'Science',prog:100,lessons:'10/10 lessons',time:'Completed',color:'bg-green-500'},
-{icon:'📚',title:'English Grammar',cat:'English',prog:100,lessons:'15/15 lessons',time:'Completed',color:'bg-pink-500'},
-{icon:'🧠',title:'AI & ML Basics',cat:'AI',prog:20,lessons:'2/10 lessons',time:'45 min left',color:'bg-indigo-500'},
-];
-let recs = [
-{icon:'💻',title:'Computer Vision: LBP Practice',why:'60% • Exam topic',time:'20 min',tag:'HIGH PRIORITY',tagC:'bg-red-100 text-red-700',prog:60},
-{icon:'🧮',title:'Algebra: Linear Equations Quiz',why:'75% • Almost done',time:'15 min',tag:'QUICK WIN',tagC:'bg-green-100 text-green-700',prog:75},
-{icon:'📊',title:'Python: Filtering with OpenCV',why:'40% • Weak topic',time:'25 min',tag:'RECOMMENDED',tagC:'bg-blue-100 text-blue-700',prog:40}
-];
-function showPage(p){
-  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
-  document.getElementById('page-'+p).classList.add('active');
-  document.querySelectorAll('.nav-link').forEach(a=>a.classList.remove('active'));
-  let nav=document.querySelector(`[data-nav="${p}"]`); if(nav) nav.classList.add('active');
-  document.getElementById('navbar').style.display = p==='login' ? 'none' : 'block';
-  document.getElementById('mobileMenu').classList.add('hidden');
-  window.scrollTo(0,0);
-  if(p==='tutors') renderTutors();
-  if(p==='courses') renderCourses();
-  if(p==='calendar') renderCal();
-  if(p==='admin') loadAdmin();
-  if(p==='papers') renderPaperBots();
-}
+let currentUser=null,pts=0,mode='login',selectedDay=24;
+let tasks=[{day:23,title:'CV - LBP Practice',time:'9:00 AM',done:true},{day:24,title:'Algebra Quiz Ch.3',time:'2:00 PM',done:false},{day:24,title:'Python - OpenCV Filters',time:'4:00 PM',done:false},{day:27,title:'BCE 211 CAT 1',time:'9:00 AM',done:false}];
+let users=[];
+let tutors=[{type:'AI',name:'Nova - Maths AI',subject:'Mathematics • Algebra',avatar:'🧮',rating:4.9,students:'12k',price:'Free',desc:'Linear equations, calculus, statistics.',color:'bg-blue-500'},{type:'AI',name:'Pixel - CV AI',subject:'Computer Vision • BCE 211',avatar:'💻',rating:5.0,students:'8k',price:'Free',desc:'LBP, Filtering, YOLO, Segmentation.',color:'bg-purple-500'},{type:'AI',name:'Data - Python AI',subject:'Data Science • Python',avatar:'📊',rating:4.8,students:'10k',price:'Free',desc:'Pandas, NumPy, ML, visualization.',color:'bg-orange-500'},{type:'Human',name:'Ms. Wanjiru',subject:'Mathematics • Physics',avatar:'👩‍🏫',rating:4.9,students:'240',price:'KSh 500 / hr',desc:'Zetech lecturer. 8 yrs experience.',color:'bg-green-500'},{type:'Human',name:'Mr. Otieno',subject:'Computer Science • CV',avatar:'👨‍🏫',rating:4.8,students:'180',price:'KSh 800 / hr',desc:'Ex-Google. Teaches CV & ML projects.',color:'bg-indigo-500'},{type:'Human',name:'Ms. Achieng',subject:'English • Communication',avatar:'👩‍🏫',rating:4.9,students:'320',price:'KSh 400 / hr',desc:'Essay, grammar, presentation skills.',color:'bg-pink-500'}];
+let courses=[{icon:'🧮',title:'Algebra: Linear Equations',cat:'Mathematics',prog:75,lessons:'12/16 lessons',time:'15 min left',color:'bg-blue-500'},{icon:'💻',title:'Computer Vision: LBP & Filtering',cat:'Computer Science',prog:60,lessons:'6/10 lessons',time:'20 min left',color:'bg-purple-500'},{icon:'📊',title:'Python for Data Science',cat:'Data Science',prog:40,lessons:'8/20 lessons',time:'30 min left',color:'bg-orange-500'},{icon:'🔬',title:'Physics: Mechanics',cat:'Science',prog:100,lessons:'10/10 lessons',time:'Completed',color:'bg-green-500'},{icon:'📚',title:'English Grammar',cat:'English',prog:100,lessons:'15/15 lessons',time:'Completed',color:'bg-pink-500'},{icon:'🧠',title:'AI & ML Basics',cat:'AI',prog:20,lessons:'2/10 lessons',time:'45 min left',color:'bg-indigo-500'}];
+let recs=[{icon:'💻',title:'Computer Vision: LBP Practice',why:'60% • Exam topic',time:'20 min',tag:'HIGH PRIORITY',tagC:'bg-red-100 text-red-700',prog:60},{icon:'🧮',title:'Algebra: Linear Equations Quiz',why:'75% • Almost done',time:'15 min',tag:'QUICK WIN',tagC:'bg-green-100 text-green-700',prog:75},{icon:'📊',title:'Python: Filtering with OpenCV',why:'40% • Weak topic',time:'25 min',tag:'RECOMMENDED',tagC:'bg-blue-100 text-blue-700',prog:40}];
+function showPage(p){document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.querySelectorAll('.nav-link').forEach(a=>a.classList.remove('active'));let nav=document.querySelector(`[data-nav="${p}"]`);if(nav)nav.classList.add('active');document.getElementById('navbar').style.display=p==='login'?'none':'block';document.getElementById('mobileMenu').classList.add('hidden');window.scrollTo(0,0);if(p==='tutors')renderTutors();if(p==='courses')renderCourses();if(p==='calendar')renderCal();if(p==='admin')loadAdmin();if(p==='papers')renderPaperBots();}
 function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('hidden')}
 function showToast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2800)}
-async function addPts(n){ pts+=n; document.getElementById('pts').textContent=pts; if(currentUser){ await supabase.from('profiles').update({points:pts}).eq('id',currentUser.id); } }
+async function addPts(n){pts+=n;document.getElementById('pts').textContent=pts;if(currentUser){await supabase.from('profiles').update({points:pts}).eq('id',currentUser.id);}}
 function upgrade(){showToast('Premium checkout coming soon 👑')}
-async function logout(){ await supabase.auth.signOut(); currentUser=null; pts=0; document.getElementById('pts').textContent='0'; showPage('login'); }
-function switchTab(m){mode=m;
-  document.getElementById('loginTab').className=m==='login'?'px-6 py-2 rounded-full bg-white font-semibold shadow text-sm':'px-6 py-2 rounded-full font-semibold text-sm text-slate-500';
-  document.getElementById('signupTab').className=m==='signup'?'px-6 py-2 rounded-full bg-white font-semibold shadow text-sm':'px-6 py-2 rounded-full font-semibold text-sm text-slate-500';
-  document.getElementById('nameField').classList.toggle('hidden',m==='login');
-  document.getElementById('formTitle').textContent=m==='login'?'Welcome back, Troy! 👋':'Create your account ✨';
-  document.getElementById('formSub').textContent=m==='login'?'Login to continue your streak.':'Start learning with your AI tutor today.';
-  document.getElementById('submitBtn').textContent=m==='login'?'Login →':'Create Account →';
-}
+async function logout(){await supabase.auth.signOut();currentUser=null;pts=0;document.getElementById('pts').textContent='0';showPage('login');}
+function switchTab(m){mode=m;document.getElementById('loginTab').className=m==='login'?'px-6 py-2 rounded-full bg-white font-semibold shadow text-sm':'px-6 py-2 rounded-full font-semibold text-sm text-slate-500';document.getElementById('signupTab').className=m==='signup'?'px-6 py-2 rounded-full bg-white font-semibold shadow text-sm':'px-6 py-2 rounded-full font-semibold text-sm text-slate-500';document.getElementById('nameField').classList.toggle('hidden',m==='login');document.getElementById('formTitle').textContent=m==='login'?'Welcome back, Troy! 👋':'Create your account ✨';document.getElementById('formSub').textContent=m==='login'?'Login to continue your streak.':'Start learning with your AI tutor today.';document.getElementById('submitBtn').textContent=m==='login'?'Login →':'Create Account →';}
 function togglePass(){let p=document.getElementById('password');p.type=p.type==='password'?'text':'password'}
-async function submitForm(){
-  let email=document.getElementById('email').value.trim(), pass=document.getElementById('password').value, name=document.getElementById('name').value.trim();
-  let err=document.getElementById('error');
-  if(!email.includes('@')||pass.length<6){err.textContent='⚠ Enter valid email + password (6+ chars).';err.classList.remove('hidden');return}
-  if(mode==='signup'&&!name){err.textContent='⚠ Enter your full name.';err.classList.remove('hidden');return}
-  err.classList.add('hidden');
-  document.getElementById('submitBtn').textContent='Loading...';
-  let result;
-  if(mode==='signup'){
-    result=await supabase.auth.signUp({email,password:pass});
-    if(result.error){err.textContent=result.error.message;err.classList.remove('hidden');document.getElementById('submitBtn').textContent='Create Account →';return}
-    if(result.data.user){ await supabase.from('profiles').insert([{id:result.data.user.id, full_name:name, email, role:'student', plan:'Free', points:0}]); }
-    showToast('✅ Account created! Check email to confirm, then login.');
-    document.getElementById('submitBtn').textContent='Create Account →'; switchTab('login'); return;
-  } else {
-    result=await supabase.auth.signInWithPassword({email,password:pass});
-    if(result.error){err.textContent=result.error.message;err.classList.remove('hidden');document.getElementById('submitBtn').textContent='Login →';return}
-    currentUser=result.data.user;
-    document.getElementById('userName').textContent=name||email.split('@')[0];
-    await loadUserData(); showToast('✅ Welcome back!'); document.getElementById('submitBtn').textContent='Login →'; setTimeout(()=>showPage('dashboard'),600);
-  }
-}
+async function submitForm(){let email=document.getElementById('email').value.trim(),pass=document.getElementById('password').value,name=document.getElementById('name').value.trim();let err=document.getElementById('error');if(!email.includes('@')||pass.length<6){err.textContent='⚠ Enter valid email + password (6+ chars).';err.classList.remove('hidden');return}if(mode==='signup'&&!name){err.textContent='⚠ Enter your full name.';err.classList.remove('hidden');return}err.classList.add('hidden');document.getElementById('submitBtn').textContent='Loading...';let result;if(mode==='signup'){result=await supabase.auth.signUp({email,password:pass});if(result.error){err.textContent=result.error.message;err.classList.remove('hidden');document.getElementById('submitBtn').textContent='Create Account →';return}if(result.data.user){await supabase.from('profiles').insert([{id:result.data.user.id,full_name:name,email,role:'student',plan:'Free',points:0}]);}showToast('✅ Account created! Check email to confirm, then login.');document.getElementById('submitBtn').textContent='Create Account →';switchTab('login');return}else{result=await supabase.auth.signInWithPassword({email,password:pass});if(result.error){err.textContent=result.error.message;err.classList.remove('hidden');document.getElementById('submitBtn').textContent='Login →';return}currentUser=result.data.user;document.getElementById('userName').textContent=name||email.split('@')[0];await loadUserData();showToast('✅ Welcome back!');document.getElementById('submitBtn').textContent='Login →';setTimeout(()=>showPage('dashboard'),600);}}
 function socialLogin(p){showToast('Google login: enable it in Supabase → Auth → Providers → Google')}
-async function loadUserData(){
-  if(!currentUser) return;
-  let {data:profile}=await supabase.from('profiles').select('*').eq('id',currentUser.id).single();
-  if(profile){ pts=profile.points||0; document.getElementById('pts').textContent=pts; document.getElementById('planLabel').textContent=profile.plan||'Free'; if(profile.full_name) document.getElementById('userName').textContent=profile.full_name.split(' ')[0]; }
-  let {data:dbCourses}=await supabase.from('courses').select('*');
-  if(dbCourses && dbCourses.length>0){
-    let {data:prog}=await supabase.from('user_progress').select('*').eq('user_id',currentUser.id);
-    let progMap={}; (prog||[]).forEach(p=>progMap[p.course_id]=p.progress);
-    courses=dbCourses.map(c=>({icon:c.icon||'📚',title:c.title,cat:c.category||'General',prog:progMap[c.id]||0,lessons:`${Math.round((progMap[c.id]||0)/100*c.total_lessons)}/${c.total_lessons} lessons`,time:progMap[c.id]>=100?'Completed':`${100-(progMap[c.id]||0)}% left`,color:'bg-blue-500',dbId:c.id}));
-    let avg=Math.round(courses.reduce((a,c)=>a+c.prog,0)/courses.length);
-    document.getElementById('overallPct').textContent=avg+'%'; document.getElementById('overallBar').style.width=avg+'%';
-    document.getElementById('enrolledCount').textContent=courses.length; renderCourses(); renderDashCourses();
-  }
-  let {data:dbTasks}=await supabase.from('tasks').select('*').eq('user_id',currentUser.id).order('created_at');
-  if(dbTasks && dbTasks.length>0){ tasks=dbTasks.map(t=>({id:t.id,day:t.day,title:t.title,time:t.time,done:t.done})); renderCal(); }
-}
-async function saveProgress(courseTitle,newProg){
-  if(!currentUser) return;
-  let c=courses.find(x=>x.title===courseTitle); if(!c||!c.dbId) return;
-  await supabase.from('user_progress').upsert({user_id:currentUser.id,course_id:c.dbId,progress:newProg},{onConflict:'user_id,course_id'});
-  await supabase.from('profiles').update({points:pts}).eq('id',currentUser.id);
-}
-supabase.auth.onAuthStateChange(async (e,session)=>{
-  if(session?.user){ currentUser=session.user; document.getElementById('dbStatus').textContent='✅ Connected to Supabase'; await loadUserData(); }
-  else { document.getElementById('dbStatus').textContent='✅ Connected - Please login'; }
-});
-function renderDashCourses(){ document.getElementById('dashCourses').innerHTML=courses.slice(0,3).map(c=>`<div class="border rounded-2xl p-4 flex gap-3 card-hover cursor-pointer" onclick="showPage('courses')"><div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-2xl shrink-0">${c.icon}</div><div class="flex-1"><p class="font-bold">${c.title}</p><p class="text-slate-500 text-[13px]">${c.lessons} • ${c.time}</p><div class="flex items-center gap-2 mt-2"><div class="progress flex-1"><div style="width:${c.prog}%;background:#2563eb"></div></div><span class="text-xs font-semibold">${c.prog}%</span></div></div></div>`).join(''); }
+async function loadUserData(){if(!currentUser)return;let {data:profile}=await supabase.from('profiles').select('*').eq('id',currentUser.id).single();if(profile){pts=profile.points||0;document.getElementById('pts').textContent=pts;document.getElementById('planLabel').textContent=profile.plan||'Free';if(profile.full_name)document.getElementById('userName').textContent=profile.full_name.split(' ')[0];}let {data:dbCourses}=await supabase.from('courses').select('*');if(dbCourses&&dbCourses.length>0){let {data:prog}=await supabase.from('user_progress').select('*').eq('user_id',currentUser.id);let progMap={};(prog||[]).forEach(p=>progMap[p.course_id]=p.progress);courses=dbCourses.map(c=>({icon:c.icon||'📚',title:c.title,cat:c.category||'General',prog:progMap[c.id]||0,lessons:`${Math.round((progMap[c.id]||0)/100*c.total_lessons)}/${c.total_lessons} lessons`,time:progMap[c.id]>=100?'Completed':`${100-(progMap[c.id]||0)}% left`,color:'bg-blue-500',dbId:c.id}));let avg=Math.round(courses.reduce((a,c)=>a+c.prog,0)/courses.length);document.getElementById('overallPct').textContent=avg+'%';document.getElementById('overallBar').style.width=avg+'%';document.getElementById('enrolledCount').textContent=courses.length;renderCourses();renderDashCourses();}let {data:dbTasks}=await supabase.from('tasks').select('*').eq('user_id',currentUser.id).order('created_at');if(dbTasks&&dbTasks.length>0){tasks=dbTasks.map(t=>({id:t.id,day:t.day,title:t.title,time:t.time,done:t.done}));renderCal();}}
+async function saveProgress(courseTitle,newProg){if(!currentUser)return;let c=courses.find(x=>x.title===courseTitle);if(!c||!c.dbId)return;await supabase.from('user_progress').upsert({user_id:currentUser.id,course_id:c.dbId,progress:newProg},{onConflict:'user_id,course_id'});await supabase.from('profiles').update({points:pts}).eq('id',currentUser.id);}
+supabase.auth.onAuthStateChange(async(e,session)=>{if(session?.user){currentUser=session.user;document.getElementById('dbStatus').textContent='✅ Connected to Supabase';await loadUserData();}else{document.getElementById('dbStatus').textContent='✅ Connected - Please login';}});
+function renderDashCourses(){document.getElementById('dashCourses').innerHTML=courses.slice(0,3).map(c=>`<div class="border rounded-2xl p-4 flex gap-3 card-hover cursor-pointer" onclick="showPage('courses')"><div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-2xl shrink-0">${c.icon}</div><div class="flex-1"><p class="font-bold">${c.title}</p><p class="text-slate-500 text-[13px]">${c.lessons} • ${c.time}</p><div class="flex items-center gap-2 mt-2"><div class="progress flex-1"><div style="width:${c.prog}%;background:#2563eb"></div></div><span class="text-xs font-semibold">${c.prog}%</span></div></div></div>`).join('');}
 renderDashCourses();
 document.getElementById('subjects').innerHTML=[['🧮','Mathematics','124 lessons','bg-blue-500'],['💻','Computer Science','98 lessons','bg-purple-500'],['🔬','Science','86 lessons','bg-green-500'],['📚','English','72 lessons','bg-orange-500']].map(s=>`<div onclick="showPage('courses')" class="bg-white border rounded-2xl p-4 card-hover cursor-pointer flex items-center gap-3"><div class="w-11 h-11 ${s[3]} rounded-xl flex items-center justify-center text-white text-xl">${s[0]}</div><div><p class="font-bold text-[15px]">${s[1]}</p><p class="text-slate-500 text-xs">${s[2]}</p></div></div>`).join('');
-function sendMsg(){let inp=document.getElementById('chatInput');let v=inp.value.trim();if(!v) return;let chat=document.getElementById('chat');chat.innerHTML+=`<div class="bg-blue-600 text-white rounded-2xl p-3 text-[14px] max-w-[90%] ml-auto w-fit">${v}</div>`;inp.value='';setTimeout(()=>{let r="For BCE 211: LBP compares neighbour to centre - if neighbour >= centre, it's 1 else 0. Want practice?";if(v.toLowerCase().includes('algebra')) r="Linear: 2x + 6 = 0 -> x = -3.";if(v.toLowerCase().includes('quiz')) r="Quiz: LBP for centre 4 with neighbours 5,8,1,5,1,3,7,2? Answer: 23!";chat.innerHTML+=`<div class="bg-white border rounded-2xl p-3 text-[14px] max-w-[90%]">${r}</div>`;chat.scrollTop=chat.scrollHeight},600)}
+function sendMsg(){let inp=document.getElementById('chatInput');let v=inp.value.trim();if(!v)return;let chat=document.getElementById('chat');chat.innerHTML+=`<div class="bg-blue-600 text-white rounded-2xl p-3 text-[14px] max-w-[90%] ml-auto w-fit">${v}</div>`;inp.value='';setTimeout(()=>{let r="For BCE 211: LBP compares neighbour to centre - if neighbour >= centre, it's 1 else 0. Want practice?";if(v.toLowerCase().includes('algebra'))r="Linear: 2x + 6 = 0 -> x = -3.";if(v.toLowerCase().includes('quiz'))r="Quiz: LBP for centre 4 with neighbours 5,8,1,5,1,3,7,2? Answer: 23!";chat.innerHTML+=`<div class="bg-white border rounded-2xl p-3 text-[14px] max-w-[90%]">${r}</div>`;chat.scrollTop=chat.scrollHeight},600)}
 function quickAsk(q){document.getElementById('chatInput').value=q;sendMsg()}
 document.getElementById('recList').innerHTML=recs.map(r=>`<div class="bg-white border rounded-2xl p-4 flex gap-3 card-hover"><div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-2xl shrink-0">${r.icon}</div><div class="flex-1"><div class="flex justify-between gap-2"><p class="font-bold">${r.title}</p><span class="${r.tagC} text-[11px] px-2 py-1 rounded-full h-fit font-semibold">${r.tag}</span></div><p class="text-slate-500 text-sm">${r.why} • ${r.time}</p><div class="flex items-center gap-2 mt-2"><div class="progress flex-1"><div style="width:${r.prog}%;background:#2563eb"></div></div><span class="text-xs font-semibold">${r.prog}%</span><button onclick="addPts(20);showToast('Started +20 pts 🎉')" class="bg-blue-600 text-white px-4 py-1.5 rounded-full text-sm font-semibold">Start →</button></div></div></div>`).join('');
 function answerQuiz(el,ok){document.getElementById('quizResult').textContent=ok?'✅ Correct! LBP = 23. +20 pts':'❌ Wrong. Neighbour >= centre = 1.';document.getElementById('quizResult').style.color=ok?'#16a34a':'#dc2626';if(ok)addPts(20)}
 function genPlan(){document.getElementById('insight').textContent='New plan! Focus on Filtering today. Predicted score now 84%.';showToast('✨ New AI Plan Generated!')}
-function renderTutors(){let q=(document.getElementById('searchTutor').value||'').toLowerCase();let list=tutors.filter(t=>(t.name+t.subject).toLowerCase().includes(q));document.getElementById('tutorGrid').innerHTML=list.map(t=>`<div class="bg-white border rounded-2xl p-5 card-hover"><div class="flex gap-3"><div class="w-14 h-14 ${t.color} rounded-2xl flex items-center justify-center text-3xl shrink-0">${t.avatar}</div><div><p class="font-bold">${t.name}</p><p class="text-slate-500 text-sm">${t.subject}</p><p class="text-sm mt-1">⭐ ${t.rating} • ${t.students} • <b>${t.price}</b></p></div></div><p class="text-slate-600 text-sm mt-3">${t.desc}</p><div class="flex gap-2 mt-4"><button onclick="showToast('Chat with ${t.name} - use AI Tutor on Dashboard for now')" class="flex-1 bg-blue-600 text-white py-2.5 rounded-full font-semibold text-sm">💬 Chat Now</button><button onclick="showToast('📅 Booked with ${t.name}!');addPts(5)" class="flex-1 border py-2.5 rounded-full font-semibold text-sm">📅 Book</button></div></div>`).join('')}
-function renderCal(){
-  document.getElementById('calGrid').innerHTML=[23,24,25,26,27,28,29].map(d=>{let dayTasks=tasks.filter(t=>t.day===d);return `<div onclick="selectedDay=${d};renderCal()" class="border rounded-xl p-1.5 cursor-pointer min-h-[92px] ${d===selectedDay?'ring-2 ring-blue-600 bg-blue-50':''}"><p class="font-bold text-sm">${d} ${d===24?'<span class="text-[10px] bg-blue-600 text-white px-1 rounded-full">TODAY</span>':''}</p>${dayTasks.map(t=>`<div class="text-[10px] bg-blue-100 text-blue-700 rounded px-1 py-0.5 mt-1 truncate ${t.done?'line-through opacity-60':''}">${t.time} ${t.title}</div>`).join('')}</div>`).join('');
-  let list=tasks.filter(t=>t.day===selectedDay);
-  document.getElementById('todayCount').textContent=list.length;
-  document.getElementById('taskList').innerHTML=list.length?list.map(t=>`<label class="flex gap-2 items-center bg-slate-50 rounded-xl p-3 cursor-pointer"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${tasks.indexOf(t)})" class="accent-blue-600 w-4 h-4"><span class="flex-1 text-sm ${t.done?'line-through text-slate-400':''}">${t.title} • ${t.time}</span></label>`).join(''):'<p class="text-slate-500 text-sm">No tasks. Free day! 🎉</p>';
-}
-async function toggleTask(i){
-  tasks[i].done=!tasks[i].done; if(tasks[i].done) await addPts(10);
-  if(currentUser && tasks[i].id){ await supabase.from('tasks').update({done:tasks[i].done}).eq('id',tasks[i].id); }
-  renderCal();
-}
-async function addTask(){
-  let v=document.getElementById('newTask').value.trim(); if(!v){v=prompt('Task name:'); if(!v) return}
-  let newTask={day:selectedDay,title:v,time:'5:00 PM',done:false};
-  if(currentUser){ let {data}=await supabase.from('tasks').insert([{user_id:currentUser.id,title:v,day:selectedDay,time:'5:00 PM',done:false}]).select().single(); if(data) newTask.id=data.id; }
-  tasks.push(newTask); document.getElementById('newTask').value=''; renderCal(); showToast('Task saved to Supabase ✅');
-}
-function autoSchedule(){ tasks.push({day:25,title:'AI: Revise Filtering (Weak)',time:'9:00 AM',done:false}); renderCal(); showToast('✨ AI scheduled Filtering on Wed 9am'); }
-function renderCourses(){
-  let q=(document.getElementById('searchCourse').value||'').toLowerCase(); let list=courses.filter(c=>c.title.toLowerCase().includes(q));
-  document.getElementById('courseGrid').innerHTML=list.map(c=>`<div class="bg-white border rounded-2xl overflow-hidden card-hover"><div class="${c.color} h-[110px] flex items-center justify-center text-[52px]">${c.icon}</div><div class="p-4"><span class="bg-slate-100 text-xs px-2 py-1 rounded-full font-semibold">${c.cat}</span><p class="font-bold mt-2">${c.title}</p><p class="text-slate-500 text-sm">${c.lessons} • ${c.time}</p><div class="flex items-center gap-2 mt-3"><div class="progress flex-1"><div style="width:${c.prog}%;background:${c.prog===100?'#22c55e':'#2563eb'}"></div></div><span class="text-xs font-bold">${c.prog}%</span></div><button onclick="continueCourse('${c.title}')" class="mt-3 w-full ${c.prog===100?'bg-green-600':'bg-blue-600'} text-white py-2.5 rounded-full font-semibold text-sm">${c.prog===100?'View Certificate 🏆':'Continue →'}</button></div></div>`).join('');
-}
-async function continueCourse(title){
-  let c=courses.find(x=>x.title===title); if(!c) return;
-  let newProg=Math.min(100, c.prog+10); c.prog=newProg; c.lessons=`${Math.round(newProg/100*10)}/10 lessons`;
-  await addPts(10); await saveProgress(title,newProg); renderCourses(); renderDashCourses(); showToast(`Progress saved: ${title} now ${newProg}% ✅`);
-}
-async function loadAdmin(){
-  let {data:profiles}=await supabase.from('profiles').select('*').order('created_at',{ascending:false});
-  let {data:allCourses}=await supabase.from('courses').select('*');
-  let {data:allTasks}=await supabase.from('tasks').select('*');
-  users=profiles||[];
-  document.getElementById('adminTotalUsers').textContent=users.length;
-  document.getElementById('adminTotalCourses').textContent=(allCourses||[]).length;
-  document.getElementById('adminTotalTasks').textContent=(allTasks||[]).length;
-  document.getElementById('adminPoints').textContent=pts;
-  renderUsers();
-}
-function renderUsers(){
-  let q=(document.getElementById('searchUser').value||'').toLowerCase(); let list=users.filter(u=>((u.full_name||'')+ (u.email||'')).toLowerCase().includes(q));
-  document.getElementById('userRows').innerHTML=list.map(u=>`<tr class="border-t"><td class="px-4 py-3"><p class="font-semibold">${u.full_name||'No name'}</p><p class="text-slate-500 text-xs">${u.email||''}</p></td><td class="px-4 py-3"><span class="${u.plan==='Premium'?'bg-yellow-100 text-yellow-800':'bg-slate-100 text-slate-600'} px-2 py-1 rounded-full text-xs font-semibold">${u.plan||'Free'}</span></td><td class="px-4 py-3 font-semibold">${u.points||0} pts</td><td class="px-4 py-3"><button onclick="togglePlan('${u.id}')" class="text-blue-600 font-semibold text-xs">Upgrade</button> <button onclick="deleteUser('${u.id}')" class="text-red-600 font-semibold text-xs ml-2">Delete</button></td></tr>`).join('') || '<tr><td colspan="4" class="px-4 py-4 text-center text-slate-500">No users yet. Sign up to create one.</td></tr>';
-}
-async function togglePlan(id){ let u=users.find(x=>x.id===id); if(!u) return; let newPlan=u.plan==='Premium'?'Free':'Premium'; await supabase.from('profiles').update({plan:newPlan}).eq('id',id); u.plan=newPlan; renderUsers(); showToast(u.full_name+' now '+newPlan); }
-async function deleteUser(id){ if(!confirm('Delete this user profile?')) return; await supabase.from('profiles').delete().eq('id',id); users=users.filter(u=>u.id!==id); renderUsers(); showToast('User deleted'); }
-async function addUser(){ let n=prompt('New user name:'); if(!n) return; let e=prompt('Email:'); if(!e) return; let {data}=await supabase.from('profiles').insert([{full_name:n,email:e,plan:'Free',points:0}]).select().single(); if(data){ users.unshift(data); renderUsers(); showToast('User added: '+n); } }
-// ===== PAST PAPERS & BOTS - FIXED =====
-let paperMode='UNI', paperUnit=null, paperQIndex=0, paperScore=0, paperTotal=0, paperStreak=0;
-const UNIVERSITY_PAPERS={
-"Calculus 2":{code:"CALC 202",bot:"Calculus 2 Bot",icon:"🧮",questions:[
-{year:2023,q:"Evaluate ∫ x² ln x dx",marks:5,answer:"(x³/3)ln x - x³/9 + C",explain:"Integration by parts: u=ln x, dv=x²dx"},
-{year:2023,q:"Solve dy/dx + 2y = e^x, y(0)=1",marks:6,answer:"y = (1/3)e^x + (2/3)e^-2x",explain:"Integrating factor = e^2x"},
-{year:2024,q:"Find ∫ 1/(x²+4) dx",marks:4,answer:"(1/2) arctan(x/2) + C",explain:"Standard form ∫1/(x²+a²)"},
-{year:2024,q:"Find radius of convergence for Σ x^n / n²",marks:5,answer:"R=1",explain:"Ratio test, then test endpoints"},
-{year:2022,q:"Find Maclaurin series for e^x up to x³",marks:5,answer:"1 + x + x²/2 + x³/6",explain:"f(0)+f'(0)x+..."},
-{year:2022,q:"Evaluate ∫₀¹ x e^{x²} dx",marks:4,answer:"(e-1)/2",explain:"Let u=x²"},
-{year:2023,q:"Solve y'' - 3y' + 2y = 0",marks:5,answer:"y = Ae^x + Be^2x",explain:"Aux m²-3m+2=0"},
-{year:2024,q:"Find Laplace of f(t)=t²",marks:3,answer:"2/s³",explain:"L{t^n}=n!/s^{n+1}"},
-{year:2024,q:"Evaluate ∫ sin²x dx",marks:4,answer:"x/2 - sin2x/4 + C",explain:"sin²x=(1-cos2x)/2"},
-{year:2023,q:"Test convergence of Σ 1/n²",marks:3,answer:"Converges (p-series p=2>1)",explain:"p-series test"}]},
-"Linear Regression":{code:"STAT 301",bot:"Linear Regression Bot",icon:"📈",questions:[
-{year:2023,q:"Given X=[1,2,3], Y=[2,4,5], find y=mx+c",marks:6,answer:"m=1.5, c=0.67",explain:"m = Σ(x-xbar)(y-ybar)/Σ(x-xbar)²"},
-{year:2023,q:"Interpret R²=0.87",marks:3,answer:"87% of variation in Y explained by X",explain:"Higher R² = better fit"},
-{year:2024,q:"Derive Normal Equation θ=(XᵀX)⁻¹Xᵀy",marks:5,answer:"Minimize cost J(θ), set derivative to 0",explain:"Start from J(θ)=1/2m Σ(h-y)²"},
-{year:2024,q:"What is residual? Calculate for y=10, ŷ=8",marks:3,answer:"Residual=2",explain:"e = y - ŷ"},
-{year:2022,q:"Explain Gradient Descent in 3 steps",marks:4,answer:"Init θ, compute gradient, update θ:=θ-α∇J",explain:"α = learning rate"},
-{year:2022,q:"If p-value=0.03, conclude at 5% level?",marks:3,answer:"Reject H0, X is significant",explain:"p < 0.05"},
-{year:2023,q:"Difference between Simple and Multiple Regression",marks:4,answer:"Simple: 1 predictor. Multiple: 2+",explain:"y=b0+b1x1+b2x2..."},
-{year:2024,q:"Find predicted y when x=4, y=2x+1",marks:2,answer:"9",explain:"Substitute"},
-{year:2024,q:"What is overfitting in regression?",marks:3,answer:"Model memorizes training, fails on new data",explain:"Use regularization"},
-{year:2023,q:"Calculate MSE for errors [1,-2,2]",marks:4,answer:"MSE=3",explain:"(1+4+4)/3"}]},
-"Computer Vision":{code:"CV 401",bot:"Computer Vision Bot",icon:"👁️",questions:[
-{year:2023,q:"Apply 3x3 Sobel X filter - explain steps",marks:5,answer:"Convolve kernel, sum products",explain:"Sobel X = [-1 0 1; -2 0 2; -1 0 1]"},
-{year:2023,q:"Max Pooling vs Average Pooling",marks:4,answer:"Max takes max, Avg takes mean",explain:"Both reduce size"},
-{year:2024,q:"Why does CNN use weight sharing?",marks:3,answer:"Reduces parameters, detects same feature anywhere",explain:"Same kernel slides"},
-{year:2024,q:"What is edge detection? Name 2 operators",marks:4,answer:"Find sharp intensity change. Sobel, Canny",explain:"Gradient magnitude"},
-{year:2022,q:"Explain Convolution 3x3 image + 2x2 kernel",marks:5,answer:"Output 2x2, slide and dot product",explain:"No padding, stride 1"},
-{year:2022,q:"What is OpenCV? Give 2 uses",marks:3,answer:"Library for image processing. Face detection, OCR",explain:"cv2 in Python"},
-{year:2023,q:"Grayscale vs RGB - how many channels?",marks:2,answer:"Gray=1, RGB=3",explain:"Shape HxWxC"},
-{year:2024,q:"Object Detection vs Classification",marks:4,answer:"Classification: what? Detection: what + where (bbox)",explain:"YOLO, Faster R-CNN"},
-{year:2024,q:"What is data augmentation in CV?",marks:3,answer:"Flip, rotate, crop to create more images",explain:"Prevents overfitting"},
-{year:2023,q:"Output size: 5x5 input, 3x3 kernel, stride 1, no padding",marks:3,answer:"3x3",explain:"(5-3)/1+1=3"}]},
-"Data Warehousing":{code:"DW 302",bot:"Data Warehousing Bot",icon:"🗄️",questions:[
-{year:2023,q:"Draw Star Schema for Supermarket Sales DW",marks:6,answer:"Fact_Sales + Dim_Product, Dim_Customer, Dim_Date, Dim_Store",explain:"Fact has measures: amount, qty"},
-{year:2023,q:"Star vs Snowflake - 2 differences",marks:4,answer:"Star: denormalized. Snowflake: normalized",explain:"Star faster, Snowflake less redundancy"},
-{year:2024,q:"Define ETL and give example",marks:4,answer:"Extract, Transform, Load",explain:"Extract from POS, clean, load to DW"},
-{year:2024,q:"Explain Slicing, Dicing, Roll-up, Drill-down",marks:6,answer:"Slice: 1 dim. Dice: subset. Roll-up: aggregate. Drill-down: detail",explain:"OLAP operations"},
-{year:2022,q:"What is OLAP vs OLTP?",marks:4,answer:"OLAP: analysis. OLTP: transactions",explain:"OLAP=DW, OLTP=DB"},
-{year:2022,q:"What is Data Mart?",marks:3,answer:"Subset of DW for one department",explain:"E.g. Sales Mart"},
-{year:2023,q:"What is Fact Table? Give 2 measures",marks:3,answer:"Central table with measures + FKs. sales_amount, quantity",explain:"FKs to dims"},
-{year:2024,q:"ETL vs ELT - 2 differences",marks:4,answer:"ETL transforms before load, ELT after",explain:"ELT for big data/cloud"},
-{year:2024,q:"What is Slowly Changing Dimension Type 1?",marks:3,answer:"Overwrite old value, no history",explain:"Type 2 keeps history"},
-{year:2023,q:"Why do we need Data Warehouse?",marks:3,answer:"Single source of truth, historical analysis",explain:"Separate from operational DB"}]},
-"Data Mining and Wrangling":{code:"DM 303",bot:"Data Mining Bot",icon:"🧹",questions:[
-{year:2023,q:"Clean dataset: Age=[20,?,25], Salary=[50000,999999,55000]",marks:5,answer:"Fill age mean 22.5, fix outlier salary",explain:"Missing->mean, outlier->IQR"},
-{year:2023,q:"Find support & confidence for {Milk}->{Bread}. Total=10, Milk=6, Both=4",marks:4,answer:"Support=40%, Confidence=66.7%",explain:"Support=Both/Total, Conf=Both/Milk"},
-{year:2024,q:"Normalize [10,20,30] Min-Max to [0,1]",marks:3,answer:"[0, 0.5, 1]",explain:"(x-min)/(max-min)"},
-{year:2024,q:"K-Means: Explain steps with K=2",marks:5,answer:"Init centroids, assign, update, repeat",explain:"Euclidean distance"},
-{year:2022,q:"What is Data Wrangling? List 4 steps",marks:4,answer:"Discover, Structure, Clean, Enrich, Validate",explain:"Also called munging"},
-{year:2022,q:"Decision Tree: What is Entropy?",marks:3,answer:"Measure of impurity. 0=pure",explain:"Info gain = drop in entropy"},
-{year:2023,q:"Handle missing values: 3 methods",marks:3,answer:"Delete row, Fill mean/median/mode, Predict",explain:"Choose by % missing"},
-{year:2024,q:"What is Outlier? Name 1 detection method",marks:3,answer:"Value far from others. IQR or Z-score",explain:"Z>3 = outlier"},
-{year:2024,q:"One-Hot Encode Gender=[M,F,M]",marks:3,answer:"M=[1,0], F=[0,1]",explain:"Categorical to numeric"},
-{year:2023,q:"Apriori vs K-Means - difference",marks:3,answer:"Apriori: association. K-Means: clustering",explain:"Market basket vs grouping"}]}
-};
-const KCSE_PAPERS={
-"Maths":{code:"KCSE MATH",bot:"Maths Bot",icon:"🧮",questions:[
-{year:2023,q:"Solve 2x + 6 = 0",marks:2,answer:"x = -3",explain:"Move 6 to RHS"},
-{year:2023,q:"Factorise x² - 5x + 6",marks:3,answer:"(x-2)(x-3)",explain:"Find two numbers multiply 6, add -5"},
-{year:2024,q:"Find area of triangle base 8cm height 5cm",marks:3,answer:"20 cm²",explain:"1/2 x b x h"},
-{year:2024,q:"Simplify (2³ x 2⁴)",marks:2,answer:"128",explain:"Add powers"},
-{year:2022,q:"What is mean of 2,4,6,8?",marks:2,answer:"5",explain:"Sum / count"},
-{year:2022,q:"Solve x² = 49",marks:2,answer:"x = ±7",explain:"Square root both sides"},
-{year:2023,q:"Convert 0.75 to fraction",marks:2,answer:"3/4",explain:"75/100 simplify"},
-{year:2024,q:"Find gradient of y=3x+2",marks:2,answer:"3",explain:"m in y=mx+c"},
-{year:2024,q:"If 5 pens cost KSh 100, cost of 1?",marks:2,answer:"KSh 20",explain:"100/5"},
-{year:2023,q:"Expand (x+2)(x+3)",marks:3,answer:"x²+5x+6",explain:"FOIL"}]},
-"Biology":{code:"KCSE BIO",bot:"Biology Bot",icon:"🧬",questions:[
-{year:2023,q:"Define photosynthesis",marks:3,answer:"Process where plants make food using light",explain:"6CO2+6H2O -> C6H12O6+6O2"},
-{year:2023,q:"Function of mitochondria?",marks:2,answer:"Produces energy / ATP",explain:"Powerhouse"},
-{year:2024,q:"Name 2 parts of a cell",marks:2,answer:"Nucleus, Cytoplasm",explain:"Cell membrane, mitochondria also ok"},
-{year:2024,q:"What is osmosis?",marks:3,answer:"Movement of water from low to high solute via semi-permeable",explain:"Down concentration gradient"},
-{year:2022,q:"Define enzyme",marks:2,answer:"Biological catalyst speeding reactions",explain:"Protein in nature"},
-{year:2022,q:"Why do plants need nitrogen?",marks:2,answer:"For proteins / chlorophyll",explain:"Growth"},
-{year:2023,q:"Difference between mitosis and meiosis",marks:4,answer:"Mitosis: 2 identical. Meiosis: 4 different sex cells",explain:"Growth vs reproduction"},
-{year:2024,q:"What is habitat?",marks:2,answer:"Place where organism lives",explain:"E.g. forest"},
-{year:2023,q:"Name the vitamin for blood clotting",marks:2,answer:"Vitamin K",explain:"Helps clotting"},
-{year:2024,q:"Function of red blood cells",marks:2,answer:"Carry oxygen",explain:"Has haemoglobin"}]},
-"Chemistry":{code:"KCSE CHEM",bot:"Chemistry Bot",icon:"⚗️",questions:[
-{year:2023,q:"Define mole",marks:2,answer:"Amount with 6.02 x 10^23 particles",explain:"Avogadro number"},
-{year:2023,q:"What is pH of neutral solution?",marks:1,answer:"7",explain:"At 25°C"},
-{year:2024,q:"Name gas produced when acid + metal",marks:2,answer:"Hydrogen",explain:"E.g. Zn + HCl -> H2"},
-{year:2024,q:"Balance: H2 + O2 -> H2O",marks:2,answer:"2H2 + O2 -> 2H2O",explain:"Balance O first"},
-{year:2022,q:"What is oxidation?",marks:2,answer:"Loss of electrons / gain of oxygen",explain:"OIL RIG"},
-{year:2022,q:"Give formula for sodium chloride",marks:1,answer:"NaCl",explain:"Na+ Cl-"},
-{year:2023,q:"What is an acid?",marks:2,answer:"Produces H+ in water",explain:"pH < 7"},
-{year:2024,q:"Name 2 uses of oxygen",marks:2,answer:"Breathing, combustion / welding",explain:"Hospitals, industry"},
-{year:2024,q:"What is periodic table group 1 called?",marks:1,answer:"Alkali metals",explain:"Li, Na, K"},
-{year:2023,q:"Calculate moles in 8g of O2 (O=16)",marks:3,answer:"0.25 moles",explain:"Moles = mass / Mr, Mr=32"}]},
-"Physics":{code:"KCSE PHY",bot:"Physics Bot",icon:"🔭",questions:[
-{year:2023,q:"Define velocity",marks:2,answer:"Rate of change of displacement",explain:"Vector, m/s"},
-{year:2023,q:"State Ohm's Law",marks:2,answer:"V = IR",explain:"At constant temp"},
-{year:2024,q:"If F=10N, m=2kg, find a",marks:2,answer:"5 m/s²",explain:"a=F/m"},
-{year:2024,q:"What is frequency unit?",marks:1,answer:"Hertz (Hz)",explain:"Cycles per second"},
-{year:2022,q:"Define pressure",marks:2,answer:"Force per unit area",explain:"P=F/A, Pascal"},
-{year:2022,q:"Speed = distance / ?",marks:1,answer:"Time",explain:"v=d/t"},
-{year:2023,q:"Name 2 types of waves",marks:2,answer:"Transverse, Longitudinal",explain:"Light vs sound"},
-{year:2024,q:"What is energy unit?",marks:1,answer:"Joule (J)",explain:"SI unit"},
-{year:2024,q:"Calculate work: F=20N, d=5m",marks:2,answer:"100 J",explain:"W=F x d"},
-{year:2023,q:"What is a magnet's like poles do?",marks:1,answer:"Repel",explain:"Unlike attract"}]},
-"English":{code:"KCSE ENG",bot:"English Bot",icon:"📖",questions:[
-{year:2023,q:"Correct: She ___ to school daily (go/goes)",marks:1,answer:"goes",explain:"Third person singular +s"},
-{year:2023,q:"Synonym of 'happy'?",marks:1,answer:"Joyful / glad",explain:"Same meaning"},
-{year:2024,q:"Antonym of 'brave'?",marks:1,answer:"Cowardly / fearful",explain:"Opposite"},
-{year:2024,q:"What is a noun?",marks:2,answer:"Naming word: person, place, thing",explain:"E.g. Troy, Nairobi"},
-{year:2022,q:"Write plural of 'child'",marks:1,answer:"children",explain:"Irregular plural"},
-{year:2022,q:"Identify verb: 'She runs fast'",marks:1,answer:"runs",explain:"Action word"},
-{year:2023,q:"What is a metaphor? Give example",marks:3,answer:"Direct comparison: He is a lion",explain:"No like/as"},
-{year:2024,q:"Correct spelling: recieve / receive",marks:1,answer:"receive",explain:"i before e except after c"},
-{year:2024,q:"Change to past: 'I eat rice'",marks:1,answer:"I ate rice",explain:"Irregular verb"},
-{year:2023,q:"What is the main idea in a comprehension?",marks:2,answer:"Central message / what passage is about",explain:"Usually first/last sentence"}]},
-"Kiswahili":{code:"KCSE KISW",bot:"Kiswahili Bot",icon:"🇰🇪",questions:[
-{year:2023,q:"Tafsiri 'school' kwa Kiswahili",marks:1,answer:"shule",explain:"Nomino"},
-{year:2023,q:"Andika wingi wa 'mtoto'",marks:1,answer:"watoto",explain:"M/Wa"},
-{year:2024,q:"Nini ni kitenzi? Toa mfano",marks:2,answer:"Neno la kitendo. E.g. anakula",explain:"Kitendo"},
-{year:2024,q:"Taja nomino 2",marks:2,answer:"Mwalimu, kitabu",explain:"Jina la mtu/kitu"},
-{year:2022,q:"'Mimi ni mwanafunzi' - tambua kiwakilishi",marks:1,answer:"Mimi",explain:"Kiwakilishi cha nafsi"},
-{year:2022,q:"Andika kinyume cha 'kubwa'",marks:1,answer:"kidogo / dogo",explain:"Kinyume"},
-{year:2023,q:"Insha ni nini?",marks:2,answer:"Makala / maandishi ya kueleza jambo",explain:"Utangulizi, mwili, hitimisho"},
-{year:2024,q:"Tafsiri 'I am happy' - 'Nina ___'",marks:1,answer:"furaha",explain:"Nina furaha"},
-{year:2024,q:"Chagua sahihi: 'Juma ___ shule' (anaenda / wanaenda)",marks:1,answer:"anaenda",explain:"Umoja"},
-{year:2023,q:"Fasihi simulizi ni nini? Toa mfano",marks:3,answer:"Hadithi, methali, nyimbo zinazopitishwa kwa mdomo",explain:"E.g. methali"}]},
-"History":{code:"KCSE HIST",bot:"History Bot",icon:"🏛️",questions:[
-{year:2023,q:"When did Kenya get independence?",marks:1,answer:"12 Dec 1963",explain:"From Britain"},
-{year:2023,q:"Who was first President of Kenya?",marks:1,answer:"Jomo Kenyatta",explain:"1964-1978"},
-{year:2024,q:"Name 2 sources of history",marks:2,answer:"Oral, written, archaeology",explain:"Sources"},
-{year:2024,q:"What is trade?",marks:2,answer:"Exchange of goods/services",explain:"Barter / money"},
-{year:2022,q:"Name capital of Kenya in 1963",marks:1,answer:"Nairobi",explain:"Still capital"},
-{year:2022,q:"What is nationalism?",marks:2,answer:"Love / pride for one's nation",explain:"Fight for independence"},
-{year:2023,q:"Give 2 reasons for scramble for Africa",marks:2,answer:"Raw materials, markets, prestige",explain:"Berlin 1884-85"},
-{year:2024,q:"Who was Mau Mau leader? (one)",marks:1,answer:"Dedan Kimathi",explain:"Freedom fighter"},
-{year:2024,q:"What is democracy?",marks:2,answer:"Rule by people, through voting",explain:"Free elections"},
-{year:2023,q:"Name 2 Kenyan communities",marks:2,answer:"Kikuyu, Luo, Luhya",explain:"43 communities"}]},
-"CRE":{code:"KCSE CRE",bot:"CRE Bot",icon:"⛪",questions:[
-{year:2023,q:"Who created the world according to Genesis?",marks:1,answer:"God",explain:"Genesis 1"},
-{year:2023,q:"Name first man and woman in Bible",marks:2,answer:"Adam and Eve",explain:"Garden of Eden"},
-{year:2024,q:"How many disciples did Jesus have?",marks:1,answer:"12",explain:"Apostles"},
-{year:2024,q:"What is prayer?",marks:2,answer:"Talking / communicating with God",explain:"Worship"},
-{year:2022,q:"Name 2 books in Old Testament",marks:2,answer:"Genesis, Exodus",explain:"39 books"},
-{year:2022,q:"Who betrayed Jesus?",marks:1,answer:"Judas Iscariot",explain:"For 30 silver coins"},
-{year:2023,q:"What is the Golden Rule?",marks:2,answer:"Do to others as you want done to you",explain:"Matthew 7:12"},
-{year:2024,q:"Define faith",marks:2,answer:"Belief / trust in God without seeing",explain:"Hebrews 11:1"},
-{year:2024,q:"Name mother of Jesus",marks:1,answer:"Mary",explain:"Virgin Mary"},
-{year:2023,q:"What is the first commandment?",marks:2,answer:"You shall have no other gods before me",explain:"Exodus 20:3"}]},
-"Geography":{code:"KCSE GEO",bot:"Geography Bot",icon:"🌍",questions:[
-{year:2023,q:"What is the capital of Kenya?",marks:1,answer:"Nairobi",explain:"Largest city"},
-{year:2023,q:"Name longest river in Kenya",marks:1,answer:"Tana River",explain:"~1000km"},
-{year:2024,q:"What is climate?",marks:2,answer:"Average weather over long time",explain:"vs weather = short term"},
-{year:2024,q:"Name 2 types of rainfall",marks:2,answer:"Convectional, Relief, Cyclonic",explain:"Processes"},
-{year:2022,q:"What is a map scale?",marks:2,answer:"Ratio of map distance to ground distance",explain:"E.g. 1:50,000"},
-{year:2022,q:"Name largest desert in world",marks:1,answer:"Sahara",explain:"Africa"},
-{year:2023,q:"What causes day and night?",marks:2,answer:"Rotation of earth on its axis",explain:"24 hrs"},
-{year:2024,q:"Name 2 physical features in Kenya",marks:2,answer:"Mt Kenya, Rift Valley, Lake Victoria",explain:"Any 2"},
-{year:2024,q:"What is soil erosion?",marks:2,answer:"Removal of topsoil by water/wind",explain:"Deforestation causes"},
-{year:2023,q:"What is the equator's latitude?",marks:1,answer:"0°",explain:"Divides N/S"}]}
-};
-function switchPaperMode(m){
-  paperMode=m;
-  document.getElementById('toggleKCSE').className = m==='KCSE' ? 'px-6 py-2 rounded-full bg-blue-600 text-white font-semibold text-sm' : 'px-6 py-2 rounded-full font-semibold text-sm text-slate-500';
-  document.getElementById('toggleUNI').className = m==='UNI' ? 'px-6 py-2 rounded-full bg-blue-600 text-white font-semibold text-sm' : 'px-6 py-2 rounded-full font-semibold text-sm text-slate-500';
-  renderPaperBots(); closePaperChat();
-}
-function renderPaperBots(){
-  const data = paperMode==='UNI' ? UNIVERSITY_PAPERS : KCSE_PAPERS;
-  const keys = Object.keys(data);
-  document.getElementById('paperBotGrid').innerHTML = keys.map((k,i)=>{
-    const b=data[k];
-    return `<div class="bg-white border rounded-2xl p-4 cursor-pointer card-hover" data-bot-index="${i}"><div class="flex gap-3"><div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-2xl">${b.icon}</div><div><p class="font-bold">${b.bot}</p><p class="text-slate-500 text-sm">${b.code} • 10 Qs</p></div></div><button class="mt-3 w-full bg-blue-600 text-white py-2 rounded-full text-sm font-semibold">Start Practice →</button></div>`;
-  }).join('');
-  document.getElementById('paperLibrary').innerHTML = keys.map((k,i)=>{
-    const b=data[k];
-    return `<div class="flex justify-between items-center border rounded-xl p-3 cursor-pointer" data-bot-index="${i}"><div><p class="font-semibold text-sm">${b.icon} ${k} — ${b.code}</p><p class="text-slate-500 text-xs">Past Papers 2022-2024 • 10 Questions</p></div><span class="text-blue-600 text-sm font-semibold">Open →</span></div>`;
-  }).join('');
-  document.querySelectorAll('[data-bot-index]').forEach(el=>{
-    el.onclick = ()=>{
-      const idx = Number(el.getAttribute('data-bot-index'));
-      const unitName = Object.keys(paperMode==='UNI' ? UNIVERSITY_PAPERS : KCSE_PAPERS)[idx];
-      openPaperBot(unitName);
-    };
+function renderTutors(){let q=(document.getElementById('searchTutor').value||'').toLowerCase();let list=tutors.filter(t=>(t.name+t.subject).toLowerCase().includes(q));document.getElementById('tutorGrid').innerHTML=list.map(t=>`<div class="bg-white border rounded-2xl p-5 card-hover"><div class="flex gap-3"><div class="w-14 h-14 ${t.color} rounded-2xl flex items-center justify-center text-3xl shrink-0">${t.avatar}</div><div><p class="font-bold">${t.name}</p><p class="text-slate-500 text-sm">${t.subject}</p><p class="text-sm mt-1">⭐ ${t.rating} • ${t.students} • <b>${t.price}</b></p></div></div><p class="text-slate-600 text-sm mt-3">${t.desc}</p><div class="flex gap-2 mt-4"><button onclick="showToast('Chat with ${t.name}')" class="flex-1 bg-blue-600 text-white py-2.5 rounded-full font-semibold text-sm">💬 Chat Now</button><button onclick="showToast('📅 Booked with ${t.name}!');addPts(5)" class="flex-1 border py-2.5 rounded-full font-semibold text-sm">📅 Book</button></div></div>`).join('')}
+function renderCal(){document.getElementById('calGrid').innerHTML=[23,24,25,26,27,28,29].map(d=>{let dayTasks=tasks.filter(t=>t.day===d);return `<div onclick="selectedDay=${d};renderCal()" class="border rounded-xl p-1.5 cursor-pointer min-h-[92px] ${d===selectedDay?'ring-2 ring-blue-600 bg-blue-50':''}"><p class="font-bold text-sm">${d} ${d===24?'<span class="text-[10px] bg-blue-600 text-white px-1 rounded-full">TODAY</span>':''}</p>${dayTasks.map(t=>`<div class="text-[10px] bg-blue-100 text-blue-700 rounded px-1 py-0.5 mt-1 truncate ${t.done?'line-through opacity-60':''}">${t.time} ${t.title}</div>`).join('')}</div>`).join('');let list=tasks.filter(t=>t.day===selectedDay);document.getElementById('todayCount').textContent=list.length;document.getElementById('taskList').innerHTML=list.length?list.map(t=>`<label class="flex gap-2 items-center bg-slate-50 rounded-xl p-3 cursor-pointer"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${tasks.indexOf(t)})" class="accent-blue-600 w-4 h-4"><span class="flex-1 text-sm ${t.done?'line-through text-slate-400':''}">${t.title} • ${t.time}</span></label>`).join(''):'<p class="text-slate-500 text-sm">No tasks. Free day! 🎉</p>';}
+async function toggleTask(i){tasks[i].done=!tasks[i].done;if(tasks[i].done)await addPts(10);if(currentUser&&tasks[i].id){await supabase.from('tasks').update({done:tasks[i].done}).eq('id',tasks[i].id);}renderCal();}
+async function addTask(){let v=document.getElementById('newTask').value.trim();if(!v){v=prompt('Task name:');if(!v)return}let newTask={day:selectedDay,title:v,time:'5:00 PM',done:false};if(currentUser){let {data}=await supabase.from('tasks').insert([{user_id:currentUser.id,title:v,day:selectedDay,time:'5:00 PM',done:false}]).select().single();if(data)newTask.id=data.id;}tasks.push(newTask);document.getElementById('newTask').value='';renderCal();showToast('Task saved to Supabase ✅');}
+function autoSchedule(){tasks.push({day:25,title:'AI: Revise Filtering (Weak)',time:'9:00 AM',done:false});renderCal();showToast('✨ AI scheduled Filtering on Wed 9am');}
+function renderCourses(){let q=(document.getElementById('searchCourse').value||'').toLowerCase();let list=courses.filter(c=>c.title.toLowerCase().includes(q));document.getElementById('courseGrid').innerHTML=list.map(c=>`<div class="bg-white border rounded-2xl overflow-hidden card-hover"><div class="${c.color} h-[110px] flex items-center justify-center text-[52px]">${c.icon}</div><div class="p-4"><span class="bg-slate-100 text-xs px-2 py-1 rounded-full font-semibold">${c.cat}</span><p class="font-bold mt-2">${c.title}</p><p class="text-slate-500 text-sm">${c.lessons} • ${c.time}</p><div class="flex items-center gap-2 mt-3"><div class="progress flex-1"><div style="width:${c.prog}%;background:${c.prog===100?'#22c55e':'#2563eb'}"></div></div><span class="text-xs font-bold">${c.prog}%</span></div><button onclick="continueCourse('${c.title}')" class="mt-3 w-full ${c.prog===100?'bg-green-600':'bg-blue-600'} text-white py-2.5 rounded-full font-semibold text-sm">${c.prog===100?'View Certificate 🏆':'Continue →'}</button></div></div>`).join('');}
+async function continueCourse(title){let c=courses.find(x=>x.title===title);if(!c)return;let newProg=Math.min(100,c.prog+10);c.prog=newProg;c.lessons=`${Math.round(newProg/100*10)}/10 lessons`;await addPts(10);await saveProgress(title,newProg);renderCourses();renderDashCourses();showToast(`Progress saved: ${title} now ${newProg}% ✅`);}
+async function loadAdmin(){let {data:profiles}=await supabase.from('profiles').select('*').order('created_at',{ascending:false});let {data:allCourses}=await supabase.from('courses').select('*');let {data:allTasks}=await supabase.from('tasks').select('*');users=profiles||[];document.getElementById('adminTotalUsers').textContent=users.length;document.getElementById('adminTotalCourses').textContent=(allCourses||[]).length;document.getElementById('adminTotalTasks').textContent=(allTasks||[]).length;document.getElementById('adminPoints').textContent=pts;renderUsers();}
+function renderUsers(){let q=(document.getElementById('searchUser').value||'').toLowerCase();let list=users.filter(u=>((u.full_name||'')+(u.email||'')).toLowerCase().includes(q));document.getElementById('userRows').innerHTML=list.map(u=>`<tr class="border-t"><td class="px-4 py-3"><p class="font-semibold">${u.full_name||'No name'}</p><p class="text-slate-500 text-xs">${u.email||''}</p></td><td class="px-4 py-3"><span class="${u.plan==='Premium'?'bg-yellow-100 text-yellow-800':'bg-slate-100 text-slate-600'} px-2 py-1 rounded-full text-xs font-semibold">${u.plan||'Free'}</span></td><td class="px-4 py-3 font-semibold">${u.points||0} pts</td><td class="px-4 py-3"><button onclick="togglePlan('${u.id}')" class="text-blue-600 font-semibold text-xs">Upgrade</button> <button onclick="deleteUser('${u.id}')" class="text-red-600 font-semibold text-xs ml-2">Delete</button></td></tr>`).join('')||'<tr><td colspan="4" class="px-4 py-4 text-center text-slate-500">No users yet.</td></tr>';}
+async function togglePlan(id){let u=users.find(x=>x.id===id);if(!u)return;let newPlan=u.plan==='Premium'?'Free':'Premium';await supabase.from('profiles').update({plan:newPlan}).eq('id',id);u.plan=newPlan;renderUsers();showToast(u.full_name+' now '+newPlan);}
+async function deleteUser(id){if(!confirm('Delete this user profile?'))return;await supabase.from('profiles').delete().eq('id',id);users=users.filter(u=>u.id!==id);renderUsers();showToast('User deleted');}
+async function addUser(){let n=prompt('New user name:');if(!n)return;let e=prompt('Email:');if(!e)return;let {data}=await supabase.from('profiles').insert([{full_name:n,email:e,plan:'Free',points:0}]).select().single();if(data){users.unshift(data);renderUsers();showToast('User added: '+n);}}
+
+// ===== PAST PAPERS DATA =====
+const pastPapersData = [
+  {subject:"Biology Form 4",year:2023,topic:"Genetics",subtopic:"Monohybrid Inheritance",marks:4,question:"State two causes of variation in organisms.",answer:"Mutation and crossing over during meiosis."},
+  {subject:"Biology Form 4",year:2021,topic:"Genetics",subtopic:"Monohybrid Inheritance",marks:6,question:"Explain how sex is determined in human beings.",answer:"Males are XY and females are XX. The male determines sex: X sperm gives girl (XX), Y sperm gives boy (XY)."},
+  {subject:"Biology Form 4",year:2022,topic:"Ecology",subtopic:"Energy Flow",marks:5,question:"Construct a food chain with four trophic levels.",answer:"Grass -> Grasshopper -> Frog -> Snake"},
+  {subject:"Biology Form 4",year:2023,topic:"Genetics",subtopic:"Monohybrid Inheritance",marks:5,question:"Define photosynthesis.",answer:"Process where green plants make food using sunlight, water and carbon dioxide."},
+  {subject:"Biology Form 4",year:2024,topic:"Cell Biology",subtopic:"Cell Organelles",marks:2,question:"State the function of mitochondria.",answer:"Produces energy / ATP - powerhouse of cell."},
+  {subject:"Biology Form 4",year:2024,topic:"Cell Biology",subtopic:"Osmosis",marks:3,question:"What is osmosis?",answer:"Movement of water molecules from low solute to high solute through a semi-permeable membrane."},
+  {subject:"Maths Form 4",year:2023,topic:"Algebra",subtopic:"Linear Equations",marks:2,question:"Solve 2x + 6 = 0",answer:"x = -3"},
+  {subject:"Maths Form 4",year:2023,topic:"Algebra",subtopic:"Factorisation",marks:3,question:"Factorise x² - 5x + 6",answer:"(x-2)(x-3)"},
+  {subject:"Maths Form 4",year:2024,topic:"Geometry",subtopic:"Area",marks:3,question:"Find area of triangle base 8cm height 5cm",answer:"20 cm². Area = 1/2 x base x height"},
+  {subject:"Chemistry Form 4",year:2023,topic:"Mole Concept",subtopic:"Mole",marks:2,question:"Define mole.",answer:"Amount of substance containing 6.02 x 10^23 particles."},
+  {subject:"Chemistry Form 4",year:2024,topic:"Acids and Bases",subtopic:"pH",marks:1,question:"What is pH of neutral solution?",answer:"7"},
+  {subject:"Physics Form 4",year:2023,topic:"Mechanics",subtopic:"Velocity",marks:2,question:"Define velocity.",answer:"Rate of change of displacement. Vector quantity in m/s."},
+  {subject:"Physics Form 4",year:2023,topic:"Electricity",subtopic:"Ohms Law",marks:2,question:"State Ohm's Law.",answer:"V = IR at constant temperature."},
+  {subject:"English Form 4",year:2023,topic:"Grammar",subtopic:"Subject Verb Agreement",marks:1,question:"Correct: She ___ to school daily (go/goes)",answer:"goes"},
+  {subject:"Kiswahili Form 4",year:2023,topic:"Lugha",subtopic:"Nomino",marks:1,question:"Tafsiri 'school' kwa Kiswahili",answer:"shule"},
+  {subject:"Calculus 2",year:2023,topic:"Integration",subtopic:"Integration by Parts",marks:5,question:"Evaluate ∫ x² ln x dx",answer:"(x³/3)ln x - x³/9 + C. Use integration by parts u=ln x."},
+  {subject:"Calculus 2",year:2023,topic:"Differential Equations",subtopic:"First Order ODE",marks:6,question:"Solve dy/dx + 2y = e^x, y(0)=1",answer:"y = (1/3)e^x + (2/3)e^-2x. Integrating factor = e^2x."},
+  {subject:"Linear Regression",year:2023,topic:"Regression",subtopic:"Simple Regression",marks:6,question:"Given X=[1,2,3], Y=[2,4,5], find y=mx+c",answer:"m=1.5, c=0.67. m = Σ(x-xbar)(y-ybar)/Σ(x-xbar)²"},
+  {subject:"Linear Regression",year:2023,topic:"Regression",subtopic:"R Squared",marks:3,question:"Interpret R²=0.87",answer:"87% of variation in Y is explained by X."},
+  {subject:"Computer Vision",year:2023,topic:"Filtering",subtopic:"Sobel",marks:5,question:"Apply 3x3 Sobel X filter - explain steps",answer:"Convolve kernel [-1 0 1; -2 0 2; -1 0 1] with image, sum products."},
+  {subject:"Computer Vision",year:2024,topic:"CNN",subtopic:"Pooling",marks:4,question:"Max Pooling vs Average Pooling",answer:"Max takes max value, Average takes mean. Both reduce size."},
+  {subject:"Data Warehousing",year:2023,topic:"Schema",subtopic:"Star Schema",marks:6,question:"Draw Star Schema for Supermarket Sales DW",answer:"Fact_Sales + Dim_Product, Dim_Customer, Dim_Date, Dim_Store. Fact has measures amount, qty."},
+  {subject:"Data Warehousing",year:2024,topic:"ETL",subtopic:"ETL Process",marks:4,question:"Define ETL and give example",answer:"Extract, Transform, Load. Extract from POS, clean, load to warehouse."},
+  {subject:"Data Mining and Wrangling",year:2023,topic:"Cleaning",subtopic:"Missing Values",marks:5,question:"Clean dataset: Age=[20,?,25], Salary=[50000,999999,55000]",answer:"Fill age with mean 22.5, fix outlier salary using IQR."},
+  {subject:"Data Mining and Wrangling",year:2023,topic:"Association",subtopic:"Apriori",marks:4,question:"Find support & confidence for {Milk}->{Bread}. Total=10, Milk=6, Both=4",answer:"Support=40%, Confidence=66.7%. Support=Both/Total, Conf=Both/Milk."}
+];
+
+// ===== PREDICTION =====
+function getPredictedTopics(subjectName, targetYear = 2026) {
+  const subjectQuestions = pastPapersData.filter(q => q.subject === subjectName);
+  const allYears = [...new Set(subjectQuestions.map(q => q.year))];
+  const totalYears = allYears.length || 1;
+  const topicMap = {};
+  subjectQuestions.forEach(q => {
+    const key = `${q.topic} — ${q.subtopic}`;
+    if (!topicMap[key]) { topicMap[key] = { topic: q.topic, subtopic: q.subtopic, years: new Set(), totalMarks: 0, count: 0 }; }
+    topicMap[key].years.add(q.year);
+    topicMap[key].totalMarks += q.marks || 2;
+    topicMap[key].count += 1;
   });
+  return Object.values(topicMap).map(item => {
+      const appearances = item.years.size;
+      const lastTested = Math.max(...item.years);
+      const avgMarks = (item.totalMarks / item.count).toFixed(1);
+      const freqScore = appearances / totalYears;
+      const gapScore = Math.min((targetYear - lastTested) / 4, 1);
+      const markScore = Math.min(avgMarks / 10, 1);
+      const score = ((0.4 * freqScore) + (0.4 * gapScore) + (0.2 * markScore)).toFixed(2);
+      return { ...item, appearances, lastTested, avgMarks, score: Number(score), reason: `Tested ${appearances}/${totalYears} years; last appeared in ${lastTested}` };
+    }).sort((a, b) => b.score - a.score).slice(0, 5);
 }
-function openPaperBot(unit){
-  paperUnit=unit; paperQIndex=0;
-  const data = paperMode==='UNI' ? UNIVERSITY_PAPERS : KCSE_PAPERS;
-  document.getElementById('paperChat').classList.remove('hidden');
-  document.getElementById('paperChatTitle').textContent = data[unit].bot;
-  document.getElementById('paperChatSub').textContent = data[unit].code + ' • 10 Past Paper Questions';
-  document.getElementById('paperMsgs').innerHTML='';
-  paperAddMsg(`Karibu! I'm your ${data[unit].bot} 🎓<br>I have 10 past paper questions.`, false);
-  setTimeout(()=>{ paperPractice(); }, 300);
-  document.getElementById('paperChat').scrollIntoView({behavior:'smooth'});
+function renderPredictDropdown(){ let subjects=[...new Set(pastPapersData.map(p=>p.subject))]; document.getElementById('predictSubject').innerHTML=subjects.map(s=>`<option value="${s}">${s}</option>`).join(''); }
+function showPredictedTopics(){ let subj=document.getElementById('predictSubject').value; let list=getPredictedTopics(subj,2026); if(!list.length){ document.getElementById('predictedList').innerHTML='<p class="text-slate-500 text-sm">No data for this subject yet.</p>'; return; } document.getElementById('predictedList').innerHTML=list.map((t,i)=>{ let badge=i===0?'🔥 #1 MOST LIKELY':i===1?'⭐ #2 HIGH':`#${i+1}`; let color=i===0?'bg-red-100 text-red-700':i===1?'bg-orange-100 text-orange-700':'bg-slate-100 text-slate-600'; let pct=Math.round(t.score*100); return `<div class="bg-white border rounded-xl p-3 flex gap-3 items-start"><span class="${color} text-xs px-2 py-1 rounded-full font-bold shrink-0">${badge}</span><div class="flex-1"><p class="font-bold text-sm">${t.topic} — ${t.subtopic}</p><p class="text-slate-500 text-xs mt-0.5">${t.reason} • Avg ${t.avgMarks} marks • ${t.count} questions</p><div class="flex items-center gap-2 mt-2"><div class="progress flex-1"><div style="width:${pct}%;background:${i===0?'#dc2626':'#f59e0b'}"></div></div><span class="text-xs font-bold">${pct}% • Score ${t.score}</span></div><button onclick="practiceTopic('${t.topic.replace(/'/g,"\\'")}')" class="mt-2 bg-blue-600 text-white px-3 py-1.5 rounded-full text-xs font-semibold">Practice This Topic →</button></div></div>`; }).join(''); showToast('🔮 Predicted topics for '+subj+' in 2026'); }
+function predictAllSubjects(){ let subjects=[...new Set(pastPapersData.map(p=>p.subject))]; let html=''; subjects.forEach(subj=>{ let top=getPredictedTopics(subj,2026)[0]; if(top) html+=`<div class="bg-white border rounded-xl p-3 flex justify-between gap-2"><div><p class="font-bold text-sm">${subj}</p><p class="text-slate-500 text-xs">${top.topic} — ${top.subtopic} • ${Math.round(top.score*100)}%</p></div><button onclick="document.getElementById('predictSubject').value='${subj}';showPredictedTopics()" class="text-blue-600 text-xs font-bold shrink-0">View →</button></div>`; }); document.getElementById('predictedList').innerHTML=html||'<p class="text-slate-500 text-sm">No data yet.</p>'; }
+function practiceTopic(topic){ document.getElementById('filterTopic').value=topic; renderPaperBots(); let first=pastPapersData.find(p=>p.topic===topic); if(first) openPaperBot(first.subject); showToast('Practicing: '+topic); }
+
+// ===== GEMINI - FIXED URL =====
+let GEMINI_API_KEY = localStorage.getItem('edumind_gemini_key') || "PASTE_YOUR_GEMINI_API_KEY_HERE";
+function getGeminiKey(){ let v=document.getElementById('geminiKeyInput').value.trim(); if(v) return v; if(GEMINI_API_KEY && GEMINI_API_KEY!=='PASTE_YOUR_GEMINI_API_KEY_HERE') return GEMINI_API_KEY; return ""; }
+function saveGeminiKey(){ let v=document.getElementById('geminiKeyInput').value.trim(); if(!v){ showToast('Paste your Gemini key first'); return; } GEMINI_API_KEY=v; localStorage.setItem('edumind_gemini_key',v); document.getElementById('geminiKeyInput').value=''; updateGeminiStatus(); showToast('✅ Gemini key saved'); }
+function updateGeminiStatus(){ let has = GEMINI_API_KEY && GEMINI_API_KEY!=='PASTE_YOUR_GEMINI_API_KEY_HERE'; document.getElementById('geminiKeyStatus').textContent = has ? '✅ Key saved (••••'+GEMINI_API_KEY.slice(-4)+') — Gemini will generate real exam.' : 'No key saved yet. App will use offline fallback questions if no key.'; document.getElementById('geminiKeyStatus').style.color = has ? '#16a34a' : '#64748b'; }
+async function generatePredictedExam(subjectName) {
+  const predictions = getPredictedTopics(subjectName, 2026);
+  const analyticsText = predictions.map((p, i) => `${i + 1}. ${p.topic} (${p.subtopic}) - Score: ${p.score} | ${p.reason}`).join("\n");
+  const prompt = `You are EduMind AI Exam Predictor for Kenyan students. Based on these past paper statistics for ${subjectName}:\n${analyticsText}\n\nGenerate 5 realistic multiple-choice questions (A, B, C, D) likely to appear in the 2026 exam. Format clearly with the Question, Options, **Answer:**, and a 1-line **Why Predicted:** note. Keep language simple for Form 4 / University students in Kenya.`;
+  const key = getGeminiKey();
+  if(!key){
+    // Offline fallback - still useful if no key
+    return `⚠️ No Gemini API Key saved - Showing OFFLINE Predicted Exam (from pastPapersData)\n\n` + predictions.map((p,i)=>`Q${i+1}. [${p.topic} — ${p.subtopic}] A question on ${p.subtopic} is highly likely in 2026.\nA) Option A\nB) Option B\nC) Option C\nD) Option D\n**Answer:** See your past paper answer for ${p.subtopic}\n**Why Predicted:** ${p.reason} | Score ${p.score}\n`).join('\n') + `\n\n👉 Paste your Gemini key above to get real AI-generated MCQs.`;
+  }
+  const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+  });
+  const data = await response.json();
+  if(data.error) throw new Error(data.error.message || 'Gemini error');
+  return data.candidates[0].content.parts[0].text;
 }
-function paperGetQ(){ const data = paperMode==='UNI' ? UNIVERSITY_PAPERS : KCSE_PAPERS; return data[paperUnit].questions[paperQIndex]; }
-function paperAddMsg(html, isUser){
-  const d=document.createElement('div'); d.className = isUser ? 'bg-blue-600 text-white rounded-2xl p-3 text-sm max-w-[90%] ml-auto w-fit' : 'bg-slate-50 border rounded-2xl p-3 text-sm max-w-[90%]'; d.innerHTML=html; document.getElementById('paperMsgs').appendChild(d); document.getElementById('paperMsgs').scrollTop = 9999;
+let lastGeneratedExam = "";
+async function handleGenerateExam(){
+  let subj=document.getElementById('predictSubject').value;
+  let btn=document.getElementById('genExamBtn');
+  btn.disabled=true; btn.textContent='⏳ Generating...';
+  document.getElementById('geminiLoading').classList.remove('hidden');
+  document.getElementById('geminiExamBox').classList.add('hidden');
+  try{
+    let text=await generatePredictedExam(subj);
+    lastGeneratedExam=text;
+    let box=document.getElementById('geminiExamBox');
+    box.textContent=text; box.classList.remove('hidden');
+    showToast('✅ Predicted 2026 Exam generated for '+subj);
+    await addPts(10);
+  }catch(e){
+    document.getElementById('geminiExamBox').textContent='❌ Gemini failed: '+e.message+'\n\nCheck: 1) Key is correct (starts with AIza) 2) You enabled Gemini API in Google AI Studio 3) Internet is on.\n\nTry again or use offline fallback by clearing key.';
+    document.getElementById('geminiExamBox').classList.remove('hidden');
+    showToast('Gemini error - see box');
+  }finally{
+    document.getElementById('geminiLoading').classList.add('hidden');
+    btn.disabled=false; btn.textContent='✨ Generate Predicted Exam with Gemini';
+  }
 }
-function paperPractice(){ if(!paperUnit) return; const q=paperGetQ(); paperAddMsg(`<b>${paperUnit} • Q${paperQIndex+1}/10 • ${q.year} • ${q.marks} marks</b><br><br>${q.q}<br><br><i>Type your answer below → Mark Me</i>`, false); }
-function paperExplain(){ if(!paperUnit) return; const q=paperGetQ(); paperAddMsg(`<b>💡 Explanation:</b> ${q.explain}<br><b>Answer:</b> ${q.answer}`, false); }
-async function paperMark(){
-  const ans=document.getElementById('paperAns').value.trim(); if(!ans){ showToast('Type your answer first'); return; }
-  paperAddMsg(ans, true); document.getElementById('paperAns').value='';
-  const q=paperGetQ(); paperTotal++;
-  const correct=q.answer.toLowerCase();
-  const hasKey = ans.toLowerCase().split(' ').some(w=> w.length>2 && correct.includes(w));
-  let gained = hasKey ? q.marks : Math.floor(q.marks/2);
-  paperScore+=gained; if(hasKey) paperStreak++; else paperStreak=0;
-  paperAddMsg(`<b>Marked ✅ ${gained}/${q.marks} marks</b><br><b>Correct:</b> ${q.answer}<br><b>Why:</b> ${q.explain}<br>Tap <b>Next Q</b>`, false);
-  document.getElementById('paperScore').textContent = `Score: ${paperScore} • Attempted: ${paperTotal} • Streak: ${paperStreak} 🔥`;
-  await addPts(gained);
-}
-function paperNext(){ if(!paperUnit) return; paperQIndex = (paperQIndex+1)%10; paperPractice(); }
+function copyExam(){ if(!lastGeneratedExam){ showToast('Generate exam first'); return; } navigator.clipboard.writeText(lastGeneratedExam).then(()=>showToast('📋 Exam copied')); }
+
+// ===== PAST PAPERS LOGIC =====
+let paperSubject=null, paperList=[], paperQIndex=0, paperScore=0, paperTotal=0, paperStreak=0, paperCurrent=null;
+function getFilteredPapers(){ let s=document.getElementById('filterSubject').value, t=document.getElementById('filterTopic').value, y=document.getElementById('filterYear').value, q=(document.getElementById('searchPaper').value||'').toLowerCase(); return pastPapersData.filter(p=>{ if(s!=='ALL'&&p.subject!==s) return false; if(t!=='ALL'&&p.topic!==t) return false; if(y!=='ALL'&&String(p.year)!==y) return false; if(q && !(p.question+p.topic+p.subtopic+p.subject).toLowerCase().includes(q)) return false; return true; }); }
+function buildFilters(){ let subjects=[...new Set(pastPapersData.map(p=>p.subject))]; let topics=[...new Set(pastPapersData.map(p=>p.topic))]; let years=[...new Set(pastPapersData.map(p=>p.year))].sort((a,b)=>b-a); document.getElementById('filterSubject').innerHTML='<option value="ALL">All Subjects</option>'+subjects.map(s=>`<option value="${s}">${s}</option>`).join(''); document.getElementById('filterTopic').innerHTML='<option value="ALL">All Topics</option>'+topics.map(s=>`<option value="${s}">${s}</option>`).join(''); document.getElementById('filterYear').innerHTML='<option value="ALL">All Years</option>'+years.map(s=>`<option value="${s}">${s}</option>`).join(''); document.getElementById('totalQsLabel').textContent=pastPapersData.length; }
+function renderPaperBots(){ if(!document.getElementById('filterSubject').options.length || document.getElementById('filterSubject').options.length<=1) buildFilters(); let filtered=getFilteredPapers(); let bySubject={}; filtered.forEach(p=>{ if(!bySubject[p.subject]) bySubject[p.subject]=[]; bySubject[p.subject].push(p); }); let subjects=Object.keys(bySubject); document.getElementById('paperBotGrid').innerHTML = subjects.length ? subjects.map((subj,i)=>{ let list=bySubject[subj]; let icon = subj.includes('Bio')?'🧬':subj.includes('Math')?'🧮':subj.includes('Chem')?'⚗️':subj.includes('Phys')?'🔭':subj.includes('English')?'📖':subj.includes('Kiswahili')?'🇰🇪':subj.includes('Calculus')?'🧮':subj.includes('Vision')?'👁️':subj.includes('Warehousing')?'🗄️':subj.includes('Mining')?'🧹':'📚'; return `<div class="bg-white border rounded-2xl p-4 cursor-pointer card-hover" data-bot-idx="${i}"><div class="flex gap-3"><div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-2xl">${icon}</div><div><p class="font-bold">${subj} Bot</p><p class="text-slate-500 text-sm">${list.length} Questions • ${[...new Set(list.map(x=>x.topic))].join(', ')}</p></div></div><button class="mt-3 w-full bg-blue-600 text-white py-2 rounded-full text-sm font-semibold">Start Practice →</button></div>`; }).join('') : '<p class="text-slate-500 col-span-3 text-center py-6">No questions match filter.</p>'; document.querySelectorAll('[data-bot-idx]').forEach(el=>{ el.onclick=()=>{ let idx=Number(el.getAttribute('data-bot-idx')); let subj=Object.keys(bySubject)[idx]; openPaperBot(subj); }; }); document.getElementById('paperLibrary').innerHTML = filtered.map((p,idx)=>{ return `<div class="flex justify-between gap-3 items-start border rounded-xl p-3 cursor-pointer hover:bg-slate-50" data-lib-idx="${idx}"><div><p class="font-semibold text-sm">${p.subject} • ${p.year} • ${p.marks} marks</p><p class="text-slate-700 text-sm mt-1">${p.question}</p><p class="text-slate-500 text-xs mt-1">${p.topic} • ${p.subtopic}</p></div><span class="text-blue-600 text-sm font-semibold shrink-0">Practice →</span></div>`; }).join('') || '<p class="text-slate-500 text-sm text-center py-4">No questions found.</p>'; document.querySelectorAll('[data-lib-idx]').forEach(el=>{ el.onclick=()=>{ let idx=Number(el.getAttribute('data-lib-idx')); let p=filtered[idx]; openPaperBot(p.subject, p); }; }); }
+function openPaperBot(subject, specificQ){ paperSubject=subject; paperList=pastPapersData.filter(p=>p.subject===subject); if(specificQ){ paperQIndex=paperList.findIndex(p=>p.question===specificQ.question); if(paperQIndex<0) paperQIndex=0; } else paperQIndex=0; document.getElementById('paperChat').classList.remove('hidden'); document.getElementById('paperChatTitle').textContent=subject+' Bot'; document.getElementById('paperChatSub').textContent=subject+' • '+paperList.length+' Past Paper Questions'; document.getElementById('paperMsgs').innerHTML=''; paperAddMsg(`Karibu! I'm your ${subject} Bot 🎓<br>I have ${paperList.length} questions from <b>pastPapersData</b>.`, false); setTimeout(()=>{ paperPractice(); },300); document.getElementById('paperChat').scrollIntoView({behavior:'smooth'}); }
+function paperGetQ(){ return paperList[paperQIndex]; }
+function paperAddMsg(html,isUser){ let d=document.createElement('div'); d.className=isUser?'bg-blue-600 text-white rounded-2xl p-3 text-sm max-w-[90%] ml-auto w-fit':'bg-slate-50 border rounded-2xl p-3 text-sm max-w-[90%]'; d.innerHTML=html; document.getElementById('paperMsgs').appendChild(d); document.getElementById('paperMsgs').scrollTop=9999; }
+function paperPractice(){ if(!paperList.length) return; let q=paperGetQ(); paperCurrent=q; paperAddMsg(`<b>${q.subject} • Q${paperQIndex+1}/${paperList.length} • ${q.year} • ${q.marks} marks</b><br><span class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">${q.topic} • ${q.subtopic}</span><br><br>${q.question}<br><br><i>Type your answer → Mark Me</i>`, false); }
+function paperExplain(){ if(!paperCurrent) return; paperAddMsg(`<b>💡 Explanation / Answer:</b><br>${paperCurrent.answer}`, false); }
+function paperShowAnswer(){ if(!paperCurrent) return; paperAddMsg(`<b>👁️ Correct Answer:</b><br>${paperCurrent.answer}`, false); }
+async function paperMark(){ let ans=document.getElementById('paperAns').value.trim(); if(!ans){showToast('Type your answer first');return;} paperAddMsg(ans,true); document.getElementById('paperAns').value=''; let q=paperGetQ(); paperTotal++; let correct=q.answer.toLowerCase(); let hasKey=ans.toLowerCase().split(' ').some(w=>w.length>2&&correct.includes(w)); let gained=hasKey?q.marks:Math.floor(q.marks/2); paperScore+=gained; if(hasKey)paperStreak++; else paperStreak=0; paperAddMsg(`<b>Marked ✅ ${gained}/${q.marks} marks</b><br><b>Correct:</b> ${q.answer}<br>Tap <b>Next Q</b>`, false); document.getElementById('paperScore').textContent=`Score: ${paperScore} • Attempted: ${paperTotal} • Streak: ${paperStreak} 🔥`; await addPts(gained); }
+function paperNext(){ if(!paperList.length) return; paperQIndex=(paperQIndex+1)%paperList.length; paperPractice(); }
 function closePaperChat(){ document.getElementById('paperChat').classList.add('hidden'); document.getElementById('paperMsgs').innerHTML=''; paperScore=0; paperTotal=0; paperStreak=0; }
-renderCourses(); renderCal(); renderTutors(); renderPaperBots(); showPage('login');
+renderCourses(); renderCal(); renderTutors(); buildFilters(); renderPredictDropdown(); renderPaperBots(); updateGeminiStatus(); showPage('login');
 </script>
 </body>
 </html>
