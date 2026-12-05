@@ -1,0 +1,104 @@
+import json
+import os
+from flask import Flask, jsonify, request
+from google import genai
+from google.genai import types
+from pypdf import PdfReader
+
+app = Flask(__name__)
+client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
+
+QUIZ_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "title": {"type": "STRING"},
+        "category": {"type": "STRING"},
+        "questions": {
+            "type": "ARRAY",
+            "items": {
+                "type": "OBJECT",
+                "properties": {
+                    "id": {"type": "INTEGER"},
+                    "question": {"type": "STRING"},
+                    "options": {
+                        "type": "ARRAY",
+                        "items": {"type": "STRING"},
+                        "description": "4 choices (A-D) for MCQ, or empty array [] for structured/calculation questions",
+                    },
+                    "correct_option_index": {
+                        "type": "INTEGER",
+                        "description": "0-3 for MCQ, or -1 for open-ended/structured questions",
+                    },
+                    "marking_scheme": {
+                        "type": "STRING",
+                        "description": "Step-by-step solution and final answer",
+                    },
+                    "marks": {"type": "INTEGER"},
+                },
+                "required": ["id", "question", "options", "correct_option_index", "marking_scheme", "marks"],
+            },
+        },
+    },
+    "required": ["title", "category", "questions"],
+}
+
+def extract_pdf_text(file_stream) -> str:
+    reader = PdfReader(file_stream)
+    pages = [page.extract_text() or "" for page in reader.pages]
+    return "\n".join(pages).strip()
+
+@app.route("/api/past-papers/generate", methods=["POST"])
+def generate_past_paper_quiz():
+    category = request.form.get("category", "KCSE")  # "KCSE" or "University"
+    subject = request.form.get("subject", "General")
+    year = request.form.get("year", "2024")
+    pasted_text = request.form.get("pasted_text", "").strip()
+    uploaded_file = request.files.get("file")
+
+    contents = []
+    prompt_header = (
+        f"You are an expert Kenyan exam tutor for {category} ({subject}, {year}). "
+        "Extract or generate 5 to 10 exam-standard practice questions from the provided past paper material. "
+        "Include a clear, step-by-step KNEC/university-style marking scheme for every question."
+    )
+    contents.append(prompt_header)
+
+    if uploaded_file and uploaded_file.filename:
+        filename = uploaded_file.filename.lower()
+        file_bytes = uploaded_file.read()
+
+        if filename.endswith(".pdf"):
+            uploaded_file.seek(0)
+            extracted_text = extract_pdf_text(uploaded_file)
+            if len(extracted_text) > 100:
+                contents.append(f"Past Paper Content:\n{extracted_text[:25000]}")
+            else:
+                # Scanned PDF fallback: pass PDF bytes directly for multimodal OCR
+                contents.append(
+                    types.Part.from_bytes(data=file_bytes, mime_type="application/pdf")
+                )
+        elif filename.endswith((".png", ".jpg", ".jpeg", ".webp")):
+            contents.append(
+                types.Part.from_bytes(data=file_bytes, mime_type=uploaded_file.mimetype)
+            )
+        else:
+            contents.append(file_bytes.decode("utf-8", errors="ignore")[:25000])
+
+    if pasted_text:
+        contents.append(f"Pasted Questions:\n{pasted_text[:15000]}")
+
+    if len(contents) == 1:
+        return jsonify({"error": "Please upload a file or paste past paper questions."}), 400
+
+    response = client.models.generate_content(
+        model="gemini-2.5-flash",
+        contents=contents,
+        config=types.GenerateContentConfig(
+            response_mime_type="application/json",
+            response_schema=QUIZ_SCHEMA,
+            temperature=0.3,
+        ),
+    )
+
+    quiz_data = json.loads(response.text)
+    return jsonify(quiz_data)
